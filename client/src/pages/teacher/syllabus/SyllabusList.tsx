@@ -1,3 +1,4 @@
+import { confirmThen } from "@/components/ConfirmDialog";
 import { EmptyState, ErrorNote, Loading } from "@/components/AppShell";
 import { StatusBadge, type Tone } from "@/components/StatusBadge";
 import { TeacherWorkflowOverview } from "@/components/syllabus/Workflow";
@@ -51,7 +52,11 @@ function CardMenu({ s, onDelete }: { s: SyllabusRow; onDelete: () => void }) {
         </DropdownMenuItem>
         <DropdownMenuItem
           disabled={archive.isPending}
-          onSelect={() => (archived || confirm(t("syllabus.settings.archiveConfirm"))) && archive.mutate({ id: s.id, archived: !archived })}
+          onSelect={() => {
+            const run = () => archive.mutate({ id: s.id, archived: !archived });
+            if (archived) run();
+            else confirmThen({ body: t("syllabus.settings.archiveConfirm"), destructive: false }, run);
+          }}
         >
           {archived ? <ArchiveRestore aria-hidden /> : <Archive aria-hidden />}
           {archived ? t("syllabus.settings.unarchive") : t("syllabus.settings.archive")}
@@ -191,7 +196,7 @@ function OpenImports() {
                     variant="ghost"
                     className="text-destructive"
                     disabled={remove.isPending}
-                    onClick={() => confirm(t("simport.removeConfirm")) && remove.mutate({ id: j.id })}
+                    onClick={() => confirmThen(t("simport.removeConfirm"), () => remove.mutate({ id: j.id }))}
                     aria-label={t("simport.removeNamed", { name })}
                   >
                     <Trash2 className="mr-1 h-3.5 w-3.5" aria-hidden />

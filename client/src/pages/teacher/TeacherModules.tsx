@@ -1,3 +1,4 @@
+import { confirmThen } from "@/components/ConfirmDialog";
 import { PlaceBadge } from "@/components/ActivityBlocks";
 import { AppShell, EmptyState, Loading, Panel, Pill } from "@/components/AppShell";
 import { MultiFileUpload } from "@/components/FileUpload";
@@ -15,7 +16,10 @@ import { TaskEngagementList } from "@/components/TaskEngagementList";
 import { SqlLabConfigSection } from "@/components/tasks/SqlLab";
 import { TaskAiTextDialog, TaskQuizSection } from "@/components/tasks/TaskQuiz";
 import { TaskTypeChooser } from "@/components/tasks/TaskTypeChooser";
+import { ListFilterBar } from "@/components/ListFilterBar";
+import { PageError } from "@/components/PageError";
 import { Button } from "@/components/ui/button";
+import { EMPTY_QUERY, filterList } from "@/lib/listFilter";
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -279,12 +283,14 @@ function AssignmentFormDialog({
                           variant="outline"
                           disabled={!keyQ.data?.aiEnabled || f.title.trim().length < 2 || draftKey.isPending}
                           onClick={() => {
-                            if (keyText.trim() && !confirm(t("modules.answerKeyReplaceConfirm"))) return;
-                            draftKey.mutate({
-                              title: f.title,
-                              description: [f.description, f.instructions].filter(Boolean).join("\n\n"),
-                              attachments: f.attachments.map(({ fileId, name }) => ({ fileId, name })),
-                            });
+                            const generate = () =>
+                              draftKey.mutate({
+                                title: f.title,
+                                description: [f.description, f.instructions].filter(Boolean).join("\n\n"),
+                                attachments: f.attachments.map(({ fileId, name }) => ({ fileId, name })),
+                              });
+                            if (keyText.trim()) confirmThen(t("modules.answerKeyReplaceConfirm"), generate);
+                            else generate();
                           }}
                         >
                           <Sparkles className="mr-1 h-4 w-4" />
@@ -416,6 +422,8 @@ function submissionPlaces(subs: Array<{ id: string; firstSubmittedAt: Date | nul
   return new Map(timed.slice(0, 3).map((s, i) => [s.id, i + 1]));
 }
 
+const isOverdue = (deadline: Date | null) => !!deadline && deadline.getTime() < Date.now();
+
 export function AssignmentsPage() {
   const utils = trpc.useUtils();
   const list = trpc.teacher.tasks.list.useQuery();
@@ -423,6 +431,15 @@ export function AssignmentsPage() {
   const studentByI = new Map((students.data ?? []).map((s) => [s.id, s]));
   const groupsQ = trpc.teacher.groups.list.useQuery();
   const groupNames = new Map((groupsQ.data ?? []).map((g) => [g.id, g.name]));
+  const [query, setQuery] = useState(EMPTY_QUERY);
+  const shownTasks = filterList(list.data ?? [], query, (a) => ({
+    text: [a.title, a.description, ...a.groupIds.map((id) => groupNames.get(id) ?? "")].join(" "),
+    title: a.title,
+    groupIds: a.groupIds,
+    status: isOverdue(a.deadline) ? "overdue" : "open",
+    createdAt: a.createdAt,
+    due: a.deadline,
+  }));
   // Glance-level "N görüb / N yükləyib" shown directly on every card, no click needed: one bulk
   // query for the whole list instead of a per-card lazy fetch.
   const engagementSummaryQ = trpc.teacher.tasks.engagementSummary.useQuery();
@@ -470,11 +487,26 @@ export function AssignmentsPage() {
         <div className="flex flex-wrap items-center justify-end gap-3">
           <Button onClick={() => setTypeChooserOpen(true)}>{t("modules.newTask")}</Button>
         </div>
-        {list.isLoading ? <Loading /> : !list.data?.length ? (
+        {!!list.data?.length && (
+          <ListFilterBar
+            query={query}
+            onChange={setQuery}
+            groups={groupsQ.data ?? []}
+            statuses={[{ value: "open", label: t("ui.filter.open") }, { value: "overdue", label: t("ui.filter.overdue") }]}
+            sorts={["newest", "oldest", "due", "title"]}
+            shown={shownTasks.length}
+            total={list.data.length}
+          />
+        )}
+        {list.isLoading ? <Loading /> : list.error ? (
+          <PageError error={list.error} backHref="/teacher" backLabel={t("ui.missing.home")} onRetry={() => void list.refetch()} />
+        ) : !list.data?.length ? (
           <EmptyState title={t("modules.noTasks")} body={t("modules.noTasksBody")} />
+        ) : !shownTasks.length ? (
+          <p className="rounded-2xl border border-dashed p-8 text-center text-sm text-muted-foreground">{t("ui.filter.noMatches")}</p>
         ) : (
-          <div className="grid gap-4 md:grid-cols-2">
-            {list.data.map((a) => (
+          <div className="grid items-start gap-4 md:grid-cols-2">
+            {shownTasks.map((a) => (
               <Panel
                 key={a.id}
                 title={a.title}
@@ -490,7 +522,10 @@ export function AssignmentsPage() {
                 }
               >
                 <p className="break-words text-sm text-foreground-secondary">{a.description}</p>
-                <p className="mt-2 text-xs text-muted-foreground">{t("modules.deadlineValue", { date: fmtDateTime(a.deadline) })}</p>
+                <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                  {t("modules.deadlineValue", { date: fmtDateTime(a.deadline) })}
+                  {isOverdue(a.deadline) && <StatusBadge tone="neutral">{t("ui.filter.overdue")}</StatusBadge>}
+                </p>
                 <div className="mt-2 flex flex-wrap items-center gap-2">
                   <AccessBadge accessMode={a.accessMode} groupIds={a.groupIds} groupNames={groupNames} />
                   {a.answerKeyState === "AI_DRAFT" && (
@@ -599,7 +634,7 @@ export function AssignmentsPage() {
                     variant="ghost"
                     className="text-destructive hover:bg-danger-surface hover:text-destructive"
                     disabled={remove.isPending}
-                    onClick={() => confirm(t("modules.deleteTaskConfirm")) && remove.mutate({ id: a.id })}
+                    onClick={() => confirmThen(t("modules.deleteTaskConfirm"), () => remove.mutate({ id: a.id }))}
                   >
                     {t("common.delete")}
                   </Button>
@@ -661,7 +696,7 @@ export function AssignmentsPage() {
 export function LibraryPage() {
   return (
     <AppShell area="teaching">
-      <Tabs defaultValue="bank" className="min-h-screen">
+      <Tabs defaultValue={new URLSearchParams(window.location.search).get("tab") === "materials" ? "materials" : "bank"} className="min-h-screen">
         <TabsList>
           <TabsTrigger value="bank">{t("modules.questionBank")}</TabsTrigger>
           <TabsTrigger value="materials">{t("nav.materials")}</TabsTrigger>
@@ -782,7 +817,7 @@ function QuestionBankTab() {
             variant="ghost"
             className="text-destructive"
             disabled={removeSelected.isPending}
-            onClick={() => confirm(t("qbank.deleteConfirm", { count: visibleSelectedIds.length })) && removeSelected.mutate({ ids: visibleSelectedIds })}
+            onClick={() => confirmThen(t("qbank.deleteConfirm", { count: visibleSelectedIds.length }), () => removeSelected.mutate({ ids: visibleSelectedIds }))}
           >
             <Trash2 className="mr-1 h-4 w-4" aria-hidden />
             {t("qbank.deleteSelected")}
@@ -863,6 +898,15 @@ function QuestionBankTab() {
 function MaterialsTab() {
   const utils = trpc.useUtils();
   const list = trpc.teacher.tasks.materials.useQuery();
+  const groupsQ = trpc.teacher.groups.list.useQuery();
+  const [query, setQuery] = useState(EMPTY_QUERY);
+  const shownMaterials = filterList(list.data ?? [], query, (m) => ({
+    text: [m.title, m.description, m.subject].join(" "),
+    title: m.title,
+    groupIds: m.groupIds,
+    status: "",
+    createdAt: m.uploadedAt,
+  }));
   const engagementSummaryQ = trpc.teacher.tasks.materialEngagementSummary.useQuery();
   const engagementSummaryOf = new Map((engagementSummaryQ.data ?? []).map((s) => [s.materialId, s]));
   const syllabusUsage = useMaterialSyllabusUsage();
@@ -913,9 +957,14 @@ function MaterialsTab() {
         )}
         <Button onClick={() => setOpen(true)}>{t("modules.newMaterial")}</Button>
       </div>
-      {!list.data?.length ? <EmptyState title={t("modules.noMaterials")} body={t("modules.noMaterialsBody")} /> : (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {list.data.map((m) => (
+      {!!list.data?.length && (
+        <ListFilterBar query={query} onChange={setQuery} groups={groupsQ.data ?? []} sorts={["newest", "oldest", "title"]} shown={shownMaterials.length} total={list.data.length} />
+      )}
+      {list.isLoading ? <Loading /> : list.error ? <PageError error={list.error} backHref="/teacher" backLabel={t("ui.missing.home")} onRetry={() => void list.refetch()} /> : !list.data?.length ? <EmptyState title={t("modules.noMaterials")} body={t("modules.noMaterialsBody")} /> : !shownMaterials.length ? (
+        <p className="rounded-2xl border border-dashed p-8 text-center text-sm text-muted-foreground">{t("ui.filter.noMatches")}</p>
+      ) : (
+        <div className="grid items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {shownMaterials.map((m) => (
             <Panel
               key={m.id}
               title={m.title}
@@ -981,7 +1030,7 @@ function MaterialsTab() {
                   variant="ghost"
                   className="text-destructive hover:bg-danger-surface hover:text-destructive"
                   disabled={remove.isPending}
-                  onClick={() => confirm(t("modules.deleteMaterialConfirm")) && remove.mutate({ id: m.id })}
+                  onClick={() => confirmThen(t("modules.deleteMaterialConfirm"), () => remove.mutate({ id: m.id }))}
                 >
                   {t("common.delete")}
                 </Button>

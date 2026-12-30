@@ -127,7 +127,7 @@ describe("Yeniliklər cards", () => {
     expect(text()).toContain("İnkişaf radarı");
     expect(text()).toContain("Müəllim təsdiqi ilə qoşulma");
     expect(text()).not.toContain("Claude");
-    expect(text()).not.toContain("Şagirdlərin paylaşdıqları");
+    expect(text()).not.toContain("Tələbələrin paylaşdıqları");
   });
 
   it("links the Claude card to its Settings panel when the subscription is active", async () => {
@@ -137,7 +137,7 @@ describe("Yeniliklər cards", () => {
       "mcpConnector.status": () => ({ isTeacher: true, entitlement: { status: "ACTIVE" } }),
     });
     expect(el.querySelector('a[href="/settings#claude-connector"]')).not.toBeNull();
-    expect(text()).toContain("Şagirdlərin paylaşdıqları");
+    expect(text()).toContain("Tələbələrin paylaşdıqları");
     expect(text()).not.toContain("İnkişaf radarı");
   });
 

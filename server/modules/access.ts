@@ -192,7 +192,7 @@ export type UserAccess = {
   contexts: Record<UiContext, boolean>;
   activeMemberships: number;
   pendingMemberships: number;
-  workspaces: Pick<ProviderWorkspace, "id" | "title" | "publicDisplayName" | "providerType" | "subscriptionStatus">[];
+  workspaces: Pick<ProviderWorkspace, "id" | "title" | "publicDisplayName" | "providerType" | "subscriptionStatus" | "createdAt">[];
   partnerStatus: PartnerProfile["status"] | null;
   platformRoles: PlatformRole[];
 };
@@ -219,6 +219,7 @@ export async function resolveAccess(userId: number): Promise<UserAccess> {
       publicDisplayName: w.publicDisplayName,
       providerType: w.providerType,
       subscriptionStatus: w.subscriptionStatus,
+      createdAt: w.createdAt,
     })),
     partnerStatus: partner?.status ?? null,
     platformRoles: roles,

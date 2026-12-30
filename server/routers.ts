@@ -1,5 +1,6 @@
 import { normalizeEmail, PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH } from "@shared/auth";
 import { COOKIE_NAME } from "@shared/const";
+import { cleanPersonName } from "@shared/personName";
 import { defaultGroupType, GROUP_CLASS_MAX, GROUP_LEVEL_MAX, GROUP_TYPES } from "@shared/groupType";
 import { REFERRAL_SOURCES } from "@shared/referralSources";
 import { CLASS_TIME_PATTERN, GROUP_LANGUAGES, WEEK_DAYS } from "@shared/schedule";
@@ -52,6 +53,7 @@ import * as aiReview from "./modules/aiReview";
 import * as answerKey from "./modules/answerKey";
 import * as autoGrade from "./modules/autoGrade";
 import * as analytics from "./modules/analytics";
+import { supportList } from "./modules/supportList";
 import * as assessments from "./modules/assessments";
 import * as attempts from "./modules/attempts";
 import { AppError } from "./modules/errors";
@@ -114,7 +116,7 @@ const shareAttribution = z.object({
 function publicUser(user: NonNullable<Awaited<ReturnType<typeof db.getUserByOpenId>>>) {
   return {
     id: user.id,
-    name: user.name,
+    name: cleanPersonName(user.name),
     email: user.email,
     avatarUrl: user.avatarUrl,
     locale: user.preferredLocale ?? "az",
@@ -885,6 +887,8 @@ const teacherRouter = router({
     .input(workspaceInput.partial())
     .mutation(({ ctx, input }) => workspaces.updateWorkspace(ctx.scope, input)),
   dashboard: teacherProcedure.query(({ ctx }) => analytics.teacherDashboard(ctx.scope)),
+  /** Everyone who needs attention, with the reasons (exam average, growth radar, courses). */
+  support: teacherProcedure.query(({ ctx }) => supportList(ctx.scope)),
   activity: teacherProcedure.query(({ ctx }) => activity.assessmentActivityCards(ctx.scope)),
   students: teacherProcedure.query(({ ctx }) => groups.teacherStudents(ctx.scope)),
   groups: teacherGroupsRouter,
@@ -1206,6 +1210,12 @@ const inboxRouter = router({
   list: protectedProcedure.query(({ ctx }) => notifications.listFor(ctx.user.id)),
   read: protectedProcedure.input(z.object({ id: z.string().min(1).max(32) })).mutation(async ({ ctx, input }) => {
     await notifications.markRead(ctx.user.id, input.id);
+    return { ok: true };
+  }),
+  /** `list` is capped at 100; the badge asks for the real number only when that page is full. */
+  unreadCount: protectedProcedure.query(({ ctx }) => notifications.unreadCount(ctx.user.id)),
+  readAll: protectedProcedure.mutation(async ({ ctx }) => {
+    await notifications.markAllRead(ctx.user.id);
     return { ok: true };
   }),
   /** Which events reach this user on which channel (all on unless turned off). */

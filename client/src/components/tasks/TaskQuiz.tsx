@@ -1,3 +1,4 @@
+import { confirmThen } from "@/components/ConfirmDialog";
 import { AiSourcePicker } from "@/components/AiSourcePicker";
 import { Loading, Pill } from "@/components/AppShell";
 import { draftFromQuestion, QuestionEditor } from "@/components/QuestionEditor";
@@ -329,7 +330,7 @@ export function TaskQuizSection({ taskId }: { taskId: string }) {
                     <button type="button" onClick={() => setEditing(q.id)} className={iconButton} aria-label={t("builder.editN", { n: i + 1 })}><Pencil className="h-4 w-4" aria-hidden /></button>
                     <button
                       type="button"
-                      onClick={() => confirm(t("modules.quizRemoveConfirm")) && removeQ.mutate({ id: taskId, questionId: q.id })}
+                      onClick={() => confirmThen(t("modules.quizRemoveConfirm"), () => removeQ.mutate({ id: taskId, questionId: q.id }))}
                       className="rounded p-1.5 hover:bg-danger-surface hover:text-destructive"
                       aria-label={t("modules.quizRemoveN", { n: i + 1 })}
                     >

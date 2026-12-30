@@ -1,14 +1,16 @@
 import { AppShell, EmptyState, ErrorNote, Loading, Panel, StatCard } from "@/components/AppShell";
 import { ResultPenalty } from "@/components/ResultPenalty";
 import { StatusBadge } from "@/components/StatusBadge";
+import { PageError } from "@/components/PageError";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { t } from "@/i18n/messages";
 import { answerText, errorText, fmtDateTime, fmtDuration, ITEM_STATUS_COLORS, itemStatusLabel, questionTypeLabel } from "@/lib/format";
 import { attemptLabel } from "@/lib/attemptLabel";
 import { itemStatus } from "@/lib/status";
+import { downloadCsv } from "@/lib/csv";
 import { trpc } from "@/lib/trpc";
-import { History, Info } from "lucide-react";
+import { Download, History, Info } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Link, useParams } from "wouter";
@@ -19,6 +21,14 @@ export function ResultsPage() {
   const [assessmentId, setAssessmentId] = useState("");
   const [pendingOnly, setPendingOnly] = useState(false);
   const list = trpc.teacher.results.list.useQuery({ assessmentId: assessmentId || undefined, pendingOnly: pendingOnly || undefined });
+  const [query, setQuery] = useState("");
+  const wanted = query.trim().toLocaleLowerCase("az");
+  const rows = (list.data ?? []).filter((r) => !wanted || (r.studentName ?? "").toLocaleLowerCase("az").includes(wanted));
+  const exportRows = () =>
+    downloadCsv(`resulio-${t("common.results").toLocaleLowerCase("az")}.csv`, [
+      [t("common.student"), t("common.exam"), t("common.attempt"), `${t("common.result")} (%)`, t("common.duration"), t("common.date")],
+      ...rows.map((r) => [r.studentName, r.assessmentTitle, r.attemptNo, r.percentage, fmtDuration(r.durationSeconds), fmtDateTime(r.completedAt)]),
+    ]);
   return (
     <AppShell area="teaching">
       <div className="space-y-5">
@@ -35,11 +45,18 @@ export function ResultsPage() {
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" className="accent-link" checked={pendingOnly} onChange={(e) => setPendingOnly(e.target.checked)} /> {t("results.pendingOnly")}
           </label>
+          <Input type="search" className="w-full sm:w-64" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("ui.results.search")} aria-label={t("ui.results.search")} />
+          <Button variant="outline" className="sm:ml-auto" disabled={!rows.length} onClick={exportRows}>
+            <Download className="h-4 w-4" aria-hidden />
+            {t("ui.results.export")}
+          </Button>
         </div>
-        {list.isLoading ? <Loading /> : !list.data?.length ? (
+        {list.isLoading ? <Loading /> : list.error ? (
+          <PageError error={list.error} backHref="/teacher" backLabel={t("ui.missing.home")} onRetry={() => void list.refetch()} />
+        ) : !list.data?.length ? (
           <EmptyState title={t("results.empty")} body={t("results.emptyBody")} />
         ) : (
-          <Panel><ResultsTable rows={list.data} showAssessment /></Panel>
+          <Panel>{rows.length ? <ResultsTable rows={rows} showAssessment /> : <p className="text-sm text-muted-foreground">{t("ui.filter.noMatches")}</p>}</Panel>
         )}
       </div>
     </AppShell>
@@ -59,7 +76,7 @@ export function ResultDetailPage() {
 
   return (
     <AppShell area="teaching" title={d ? `${d.student?.name ?? t("common.student")} · ${d.title}` : t("common.result")}>
-      {r.error ? <ErrorNote error={r.error} /> : !d ? <Loading /> : (
+      {r.error ? <PageError error={r.error} backHref="/teacher/results" onRetry={() => void r.refetch()} /> : !d ? <Loading /> : (
         <div className="space-y-5">
           <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
             <Link href={`/teacher/assessments/${d.assessmentId}`} className="break-words text-link underline-offset-4 hover:underline">{d.title}</Link>
@@ -72,7 +89,7 @@ export function ResultDetailPage() {
               {t("attempt.earlierVariant")}
             </p>
           )}
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
             <StatCard label={t("common.result")} value={`${d.percentage}%`} hint={t("common.pointsOf", { earned: d.earnedPoints, total: d.totalPoints })} />
             <StatCard label={t("results.correctWrong")} value={`${d.correctCount} / ${d.wrongCount}`} hint={t("results.unansweredHint", { count: d.unansweredCount })} />
             <StatCard label={t("common.duration")} value={fmtDuration(d.durationSeconds)} hint={fmtDateTime(d.completedAt)} />

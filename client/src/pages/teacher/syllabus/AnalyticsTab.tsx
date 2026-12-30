@@ -145,6 +145,7 @@ function Overview({ d }: { d: Data }) {
           <Metric label={t("sa.m.accessPending")} value={o.access.pending} />
           <Metric label={t("sa.m.accessEnded")} value={o.access.ended} />
         </Section>
+        <p className="max-w-3xl text-sm text-muted-foreground">{t("ui.support.courseScope")}</p>
         <Section title={t("sa.section.progress")}>
           <Metric label={t("sa.m.enrolled")} value={o.progress.enrolled} />
           <Metric label={t("sa.m.avgProgress")} value={pctText(o.progress.avgProgressPct)} />
@@ -303,7 +304,7 @@ function StudentTable({ rows, groupName, onTimeline }: { rows: StudentRow[]; gro
           {!visible.length ? (
             <p className="text-sm text-muted-foreground">{t("sa.noMatch")}</p>
           ) : (
-            <div className="overflow-x-auto">
+            <div className="relative overflow-x-auto">
               <table className="w-full min-w-[860px] text-sm">
                 <thead className="text-left text-xs text-muted-foreground">
                   <tr>

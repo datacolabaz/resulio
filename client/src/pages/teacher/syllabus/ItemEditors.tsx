@@ -1,6 +1,7 @@
 import { MultiFileUpload } from "@/components/FileUpload";
 import { StatusBadge } from "@/components/StatusBadge";
 import { blockTypeLabel, TheoryEditor } from "@/components/syllabus/TheoryEditor";
+import { confirmThen } from "@/components/ConfirmDialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -198,8 +199,9 @@ function AnswerKeyField({ taskId, title, description, attachments }: { taskId: s
               variant="outline"
               disabled={!keyQ.data?.aiEnabled || title.trim().length < 2 || draft.isPending}
               onClick={() => {
-                if (value.trim() && !confirm(t("modules.answerKeyReplaceConfirm"))) return;
-                draft.mutate({ title, description: description.slice(0, 10_000), attachments: attachments.map(({ fileId, name }) => ({ fileId, name })) });
+                const generate = () => draft.mutate({ title, description: description.slice(0, 10_000), attachments: attachments.map(({ fileId, name }) => ({ fileId, name })) });
+                if (value.trim()) confirmThen(t("modules.answerKeyReplaceConfirm"), generate);
+                else generate();
               }}
             >
               <Sparkles className="mr-1 h-4 w-4" aria-hidden />

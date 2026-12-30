@@ -22,7 +22,7 @@ export const syllabusShare = {
   "sylShare.page.final": ["Yekun layihə və qiymətləndirmə", "Final project and assessment", "Итоговый проект и оценивание"],
   "sylShare.page.cta": ["Bu proqrama qoşulmaq istəyirəm", "I want to join this programme", "Хочу присоединиться к этой программе"],
   "sylShare.page.ownerBanner": [
-    "Bu, syllabus-unuzun ictimai səhifəsinin önizləməsidir. Linki açanlar onu belə görür.",
+    "Bu, sillabusunuzun ictimai səhifəsinin önizləməsidir. Linki açanlar onu belə görür.",
     "This is a preview of your syllabus' public page. People who open the link see it like this.",
     "Это предпросмотр публичной страницы вашего силлабуса. Так её видят те, кто открывает ссылку.",
   ],
@@ -88,14 +88,14 @@ export const syllabusShare = {
   ],
 
   // Teacher: share link
-  "sylShare.link.title": ["İctimai syllabus linki", "Public syllabus link", "Публичная ссылка на силлабус"],
+  "sylShare.link.title": ["İctimai sillabus linki", "Public syllabus link", "Публичная ссылка на силлабус"],
   "sylShare.link.help": [
     "Linki açan hər kəs proqramın strukturunu görür və qoşulmaq üçün müraciət göndərə bilər. Link heç bir dərsə, materiala və ya tapşırığa giriş vermir. Qrup dəvət linklərindən ayrıdır.",
     "Anyone with the link sees the programme outline and can send a request to join. The link opens no lessons, materials or tasks. It is separate from group invite links.",
     "Любой, у кого есть ссылка, видит структуру программы и может отправить заявку. Ссылка не открывает уроки, материалы и задания. Она отдельна от ссылок-приглашений в группы.",
   ],
-  "sylShare.link.notPublished": ["Linki paylaşmaq üçün əvvəlcə syllabus-u dərc edin.", "Publish the syllabus first to share its link.", "Сначала опубликуйте силлабус, чтобы поделиться ссылкой."],
-  "sylShare.link.archived": ["Arxivdəki syllabus paylaşılmır.", "An archived syllabus can't be shared.", "Архивный силлабус нельзя опубликовать по ссылке."],
+  "sylShare.link.notPublished": ["Linki paylaşmaq üçün əvvəlcə sillabusu dərc edin.", "Publish the syllabus first to share its link.", "Сначала опубликуйте силлабус, чтобы поделиться ссылкой."],
+  "sylShare.link.archived": ["Arxivdəki sillabus paylaşılmır.", "An archived syllabus can't be shared.", "Архивный силлабус нельзя опубликовать по ссылке."],
   "sylShare.link.create": ["Link yarat", "Create link", "Создать ссылку"],
   "sylShare.link.regenerate": ["Yeni link yarat", "Generate a new link", "Создать новую ссылку"],
   "sylShare.link.regenerateConfirm": ["Köhnə link dərhal işləməyi dayandıracaq. Davam edilsin?", "The old link stops working at once. Continue?", "Старая ссылка сразу перестанет работать. Продолжить?"],
@@ -110,13 +110,13 @@ export const syllabusShare = {
   "sylShare.link.openPage": ["Səhifəni aç", "Open page", "Открыть страницу"],
 
   // Teacher: groups offered on the page
-  "sylShare.listing.title": ["Syllabus səhifəsində göstərilən qruplar", "Groups shown on the syllabus page", "Группы на странице силлабуса"],
+  "sylShare.listing.title": ["Sillabus səhifəsində göstərilən qruplar", "Groups shown on the syllabus page", "Группы на странице силлабуса"],
   "sylShare.listing.help": [
     "Səhifədə yalnız işarələdiyiniz və bu gündən {days} gün ərzində başlayan qruplar göstərilir. Qrupun başlama tarixini qrup ayarlarında yazın.",
     "The page shows only the groups you tick that start within {days} days from today. Set a group's start date in its settings.",
     "На странице показываются только отмеченные группы, которые стартуют в ближайшие {days} дн. Дату старта задайте в настройках группы.",
   ],
-  "sylShare.listing.toggle": ["Bu qrupu syllabus səhifəsində göstər", "Show this group on the syllabus page", "Показывать эту группу на странице силлабуса"],
+  "sylShare.listing.toggle": ["Bu qrupu sillabus səhifəsində göstər", "Show this group on the syllabus page", "Показывать эту группу на странице силлабуса"],
   "sylShare.listing.noStart": ["Başlama tarixi yoxdur — səhifədə görünməyəcək.", "No start date — it won't appear on the page.", "Нет даты старта — группа не появится на странице."],
   "sylShare.listing.outOfWindow": ["Başlama tarixi {date} — hazırda səhifədə görünmür.", "Starts {date} — not shown on the page right now.", "Старт {date} — сейчас не показывается на странице."],
   "sylShare.listing.visible": ["Başlama tarixi {date} — səhifədə görünür.", "Starts {date} — shown on the page.", "Старт {date} — показывается на странице."],
@@ -124,9 +124,9 @@ export const syllabusShare = {
 
   // Teacher: requests
   "syllabus.tab.requests": ["Müraciətlər", "Requests", "Заявки"],
-  "sylShare.requests.title": ["Kurs / syllabus müraciətləri", "Course / syllabus requests", "Заявки на курс / силлабус"],
+  "sylShare.requests.title": ["Kurs / sillabus müraciətləri", "Course / syllabus requests", "Заявки на курс / силлабус"],
   "sylShare.requests.help": [
-    "Tələbələrin ictimai syllabus səhifəsindən göndərdiyi müraciətlər.",
+    "Tələbələrin ictimai sillabus səhifəsindən göndərdiyi müraciətlər.",
     "Requests students sent from the public syllabus page.",
     "Заявки, отправленные студентами с публичной страницы силлабуса.",
   ],
@@ -139,7 +139,7 @@ export const syllabusShare = {
   "sylShare.requests.acceptTitle": ["Müraciəti qəbul et", "Accept the request", "Принять заявку"],
   "sylShare.requests.rejectTitle": ["Müraciəti rədd et", "Decline the request", "Отклонить заявку"],
   "sylShare.requests.acceptGroupNote": [
-    "{student} «{group}» qrupuna əlavə olunacaq və qrupa açıq olan syllabus-lara giriş alacaq.",
+    "{student} «{group}» qrupuna əlavə olunacaq və qrupa açıq olan sillabuslara giriş alacaq.",
     "{student} will be added to the group “{group}” and get the syllabi open to that group.",
     "{student} будет добавлен(а) в группу «{group}» и получит доступ к силлабусам этой группы.",
   ],
@@ -173,7 +173,7 @@ export const syllabusShare = {
   // Teacher: pending requests across syllabi (syllabus list)
   "sylShare.inbox.title": ["Gözləyən müraciətlər", "Pending requests", "Ожидающие заявки"],
   "sylShare.inbox.help": [
-    "Tələbələrin ictimai syllabus linklərindən göndərdiyi və cavabınızı gözləyən müraciətlər.",
+    "Tələbələrin ictimai sillabus linklərindən göndərdiyi və cavabınızı gözləyən müraciətlər.",
     "Requests students sent from your public syllabus links that are waiting for your answer.",
     "Заявки, отправленные студентами по публичным ссылкам на силлабусы и ожидающие вашего ответа.",
   ],
@@ -186,7 +186,7 @@ export const syllabusShare = {
   "sylShare.mine.open": ["Səhifəyə bax", "View page", "Открыть страницу"],
 
   // Errors
-  "error.SYLLABUS_SHARE_DISABLED": ["Bu syllabus-un linki söndürülüb.", "This syllabus' link is turned off.", "Ссылка на этот силлабус отключена."],
+  "error.SYLLABUS_SHARE_DISABLED": ["Bu sillabusun linki söndürülüb.", "This syllabus' link is turned off.", "Ссылка на этот силлабус отключена."],
   "error.SYLLABUS_OWN_REQUEST": ["Öz proqramınıza müraciət göndərə bilməzsiniz.", "You can't send a request to your own programme.", "Нельзя подать заявку на собственную программу."],
   "error.SYLLABUS_ALREADY_HAS_ACCESS": ["Bu proqram sizə artıq açıqdır.", "This programme is already open to you.", "Эта программа вам уже открыта."],
   "error.JOIN_REQUEST_GROUP_UNAVAILABLE": [

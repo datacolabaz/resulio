@@ -1,5 +1,4 @@
-import { LanguageSwitch, ThemeToggle } from "@/components/AppShell";
-import { BrandMark } from "@/components/BrandMark";
+import { SiteHeader } from "@/components/SiteHeader";
 import { Button } from "@/components/ui/button";
 import { t } from "@/i18n/messages";
 import { SITE } from "@/seo/config";
@@ -25,6 +24,11 @@ export function SiteFooter() {
             <li>
               <a href="/privacy.html" className="text-link hover:underline">
                 {t("site.nav.privacy")}
+              </a>
+            </li>
+            <li>
+              <a href="/terms.html" className="text-link hover:underline">
+                {t("ui.site.terms")}
               </a>
             </li>
           </ul>
@@ -58,21 +62,8 @@ function PartnerLinks(props: React.HTMLAttributes<HTMLUListElement>) {
 function SitePageView({ page }: { page: SitePage }) {
   usePageMeta(page);
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-background text-foreground">
-      <div className="absolute inset-x-0 top-0 h-1 bg-brand" aria-hidden />
-      <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-6 sm:px-6">
-        <Link href="/" className="flex items-center gap-3">
-          <BrandMark size={44} className="rounded-xl" />
-          <div>
-            <div className="text-xl font-semibold tracking-tight">Resulio</div>
-            <div className="text-xs text-link">{t("brand.tagline")}</div>
-          </div>
-        </Link>
-        <div className="flex items-center gap-2">
-          <LanguageSwitch />
-          <ThemeToggle />
-        </div>
-      </header>
+    <div className="relative min-h-screen overflow-x-clip bg-background text-foreground">
+      <SiteHeader />
 
       <main className="mx-auto max-w-3xl px-4 pb-20 pt-4 sm:px-6">
         <nav aria-label={t("site.breadcrumb")} className="text-sm text-muted-foreground">

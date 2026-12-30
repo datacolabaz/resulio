@@ -1,6 +1,7 @@
 import { Loading, Panel } from "@/components/AppShell";
 import { MasteryBadge } from "@/components/growth/Mastery";
 import { StatusBadge, type Tone } from "@/components/StatusBadge";
+import { SupportRows, useSupportList } from "@/components/SupportList";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
@@ -66,11 +67,15 @@ export function RiskRadarTab() {
   const [groupId, setGroupId] = useState("");
   const [studentId, setStudentId] = useState<number | null>(null);
   const list = trpc.teacher.growth.riskList.useQuery({ groupId: groupId || null });
+  const support = useSupportList();
+  // Low average or behind in a course, but no exam risk: the radar above would not show them.
+  const outside = (support.data?.students ?? []).filter((s) => !s.examRisk);
   if (!list.data) return <Loading />;
   if (!list.data.enabled) return <Panel><p className="text-sm text-muted-foreground">{t("growth.risk.off")}</p></Panel>;
   return (
     <div className="space-y-5">
       <p className="max-w-3xl text-sm text-muted-foreground">{t("growth.risk.intro")}</p>
+      <p className="max-w-3xl text-sm text-muted-foreground">{t("ui.support.radarScope")}</p>
       <label className="block max-w-sm text-sm font-medium">
         {t("growth.weak.pickGroup")}
         <select className={selectClass} value={groupId} onChange={(e) => setGroupId(e.target.value)}>
@@ -102,6 +107,11 @@ export function RiskRadarTab() {
         )}
         {list.data.dismissed > 0 && <p className="mt-3 text-xs text-muted-foreground">{t("growth.risk.dismissedHidden", { count: list.data.dismissed })}</p>}
       </Panel>
+      {!groupId && outside.length > 0 && (
+        <Panel title={t("ui.support.outsideRadar")}>
+          <SupportRows students={outside} limit={10} />
+        </Panel>
+      )}
       <RiskDetailSheet studentId={studentId} onClose={() => setStudentId(null)} />
     </div>
   );

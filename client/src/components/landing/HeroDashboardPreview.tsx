@@ -47,7 +47,7 @@ export function HeroDashboardPreview() {
           </span>
         </div>
 
-        <div className="grid grid-cols-3 gap-2 sm:gap-3">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 [&>*:last-child]:col-span-2 sm:[&>*:last-child]:col-span-1">
           <StatCard label={t("home.activeGroups")} value={DEMO.activeGroups} />
           <StatCard label={t("landing.preview.activeExams")} value={DEMO.activeExams} />
           <StatCard label={t("landing.preview.completedThisWeek")} value={DEMO.completedThisWeek} />

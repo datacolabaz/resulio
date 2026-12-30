@@ -1,3 +1,4 @@
+import { confirmThen } from "@/components/ConfirmDialog";
 import { Pill } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -95,7 +96,7 @@ export function ItemCard({
         <button
           type="button"
           className="rounded p-1 text-destructive hover:bg-danger-surface"
-          onClick={() => confirm(t("syllabus.item.deleteConfirm", { title: item.title })) && remove.mutate({ itemId: item.id })}
+          onClick={() => confirmThen(t("syllabus.item.deleteConfirm", { title: item.title }), () => remove.mutate({ itemId: item.id }))}
           aria-label={t("syllabus.item.delete", { title: item.title })}
         >
           <Trash2 className="h-4 w-4" aria-hidden />

@@ -78,8 +78,8 @@ export function PasswordField({
  * the new session (e.g. a restricted task's access check), so the page carries on exactly as after
  * a Google round trip back to the same URL.
  */
-export function EmailSignIn({ className = "", googleReturnTo }: { className?: string; googleReturnTo?: string }) {
-  const [open, setOpen] = useState(false);
+export function EmailSignIn({ className = "", googleReturnTo, defaultOpen = false }: { className?: string; googleReturnTo?: string; defaultOpen?: boolean }) {
+  const [open, setOpen] = useState(defaultOpen);
   const [mode, setMode] = useState<"signIn" | "signUp">("signIn");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");

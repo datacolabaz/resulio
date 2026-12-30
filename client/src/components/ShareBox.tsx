@@ -196,7 +196,7 @@ export function ShareFunnelSummary({ data, showSubmitted = false, showOpensAndDo
         <p className="mt-1 text-xs text-muted-foreground">{t("share.funnelEmpty")}</p>
       ) : (
         <>
-          <div className="overflow-x-auto">
+          <div className="relative overflow-x-auto">
             <table className="mt-2 w-full text-xs">
               <thead>
                 <tr className="text-left text-muted-foreground">

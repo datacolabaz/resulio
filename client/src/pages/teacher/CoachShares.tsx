@@ -1,3 +1,4 @@
+import { PageError } from "@/components/PageError";
 import { AppShell, EmptyState, ErrorNote, Loading, Panel } from "@/components/AppShell";
 import { ResponsiveTable } from "@/components/ResponsiveTable";
 import { useI18n } from "@/i18n/locale";
@@ -59,7 +60,7 @@ export function CoachShareViewPage() {
       <div className="space-y-4">
         <Link href="/teacher/coach-shares" className="text-sm text-link hover:underline">← {t("nav.coachShares")}</Link>
         {q.error ? (
-          <ErrorNote error={q.error} />
+          <PageError error={q.error} backHref="/teacher/coach-shares" onRetry={() => void q.refetch()} />
         ) : !q.data ? (
           <Loading />
         ) : (

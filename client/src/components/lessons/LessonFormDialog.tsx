@@ -7,7 +7,7 @@ import { errorText, fromLocalInput, toLocalInput } from "@/lib/format";
 import { recipientsPayload } from "@/lib/groupStudentSelection";
 import { trpc } from "@/lib/trpc";
 import { DEFAULT_JOIN_WINDOW_AFTER_MIN, DEFAULT_JOIN_WINDOW_BEFORE_MIN, LESSON_RECURRENCES, MEETING_PROVIDERS, recurrenceNeedsUntil, type LessonRecurrence, type MeetingProvider } from "@shared/lessonIntegration";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useRef, useId, useState } from "react";
 import { toast } from "sonner";
 
 /** The subset of a lesson occurrence the dialog needs to pre-fill when editing one. */
@@ -55,6 +55,7 @@ export function LessonFormDialog({
   // Re-seed the form from the lesson being edited (or reset to blank for a new one) each time the dialog opens.
   useEffect(() => {
     if (!open) return;
+    setTried(false);
     if (lesson) {
       setTitle(lesson.title);
       setPlatform(lesson.platform);
@@ -90,16 +91,27 @@ export function LessonFormDialog({
     },
     onError: (e) => toast.error(errorText(e)),
   });
+  /** The "pick someone" error waits for a save attempt instead of greeting an untouched form. */
+  const [tried, setTried] = useState(false);
+  const showRecipientError = tried && !isEdit && !targets.selection.groupIds.length && !targets.selection.extra.length;
+  const recipientError = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (showRecipientError) recipientError.current?.scrollIntoView({ block: "center" });
+  }, [showRecipientError]);
   const saving = create.isPending || update.isPending;
 
   const startsAtDate = fromLocalInput(startsAt);
   const untilDate = recurrenceNeedsUntil(recurrence) ? fromLocalInput(recurrenceUntil) : null;
   const missingRecipients = !isEdit && !targets.selection.groupIds.length && !targets.selection.extra.length;
   const canSave =
-    !!title.trim() && !!startsAtDate && !missingRecipients && (isEdit || !recurrenceNeedsUntil(recurrence) || !!untilDate) && (isEdit || targets.ready);
+    !!title.trim() && !!startsAtDate && (isEdit || !recurrenceNeedsUntil(recurrence) || !!untilDate) && (isEdit || targets.ready);
 
   const save = () => {
     if (!canSave || !startsAtDate) return;
+    if (missingRecipients) {
+      setTried(true);
+      return;
+    }
     if (isEdit && lesson) {
       update.mutate({ lessonId: lesson.id, title: title.trim(), platform, startsAt: startsAtDate, durationMinutes });
       return;
@@ -179,14 +191,14 @@ export function LessonFormDialog({
           {!isEdit && (
             <section className="grid gap-2 border-t pt-3">
               <h3 className="text-sm font-semibold">{t("lessons.form.recipients")}</h3>
+              {showRecipientError && <p ref={recipientError} role="alert" className="rounded-lg bg-danger-surface px-3 py-2 text-sm text-destructive">{t("lessons.form.recipientsRequired")}</p>}
               <CompactGroupStudentPicker
                 groups={targets.groups}
                 students={targets.students}
                 value={targets.selection}
                 onChange={targets.setSelection}
-                hints={{ whole: t("lessons.form.groupWhole"), partial: t("lessons.form.groupPartial") }}
+                hints={{ whole: t("lessons.form.groupWhole"), partial: t("lessons.form.groupPartial"), first: t("lessons.form.pickFirst"), nobody: t("lessons.form.nobody") }}
               />
-              {missingRecipients && <p role="alert" className="text-xs text-destructive">{t("lessons.form.recipientsRequired")}</p>}
             </section>
           )}
         </DialogBody>

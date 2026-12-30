@@ -130,6 +130,7 @@ export const format = {
     "Чтобы задать пароль, в аккаунте должен быть адрес эл. почты.",
   ],
 
+  "duration.h": ["{h} saat", "{h} h", "{h} ч"],
   "duration.hm": ["{h} saat {m} dəq", "{h} h {m} min", "{h} ч {m} мин"],
   "duration.ms": ["{m} dəq {s} san", "{m} min {s} sec", "{m} мин {s} с"],
   "duration.m": ["{m} dəq", "{m} min", "{m} мин"],

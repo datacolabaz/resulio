@@ -116,7 +116,7 @@ function NotificationPreferencesPanel({ teaching }: { teaching: boolean }) {
   const rows = prefs.data.filter((p) => teaching || STUDENT_EVENTS.includes(p.event));
   return (
     <Panel title={t("settings.notifications")}>
-      <div className="overflow-x-auto">
+      <div className="relative overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
             <tr className="text-left text-xs text-muted-foreground">

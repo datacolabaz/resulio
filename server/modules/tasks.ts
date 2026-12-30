@@ -1,7 +1,8 @@
 import { and, eq, inArray, or, sql } from "drizzle-orm";
 import { nanoid } from "nanoid";
-import { files, groups, submissionAiReviews, taskSubmissions, tasks, type QuestionRow, type SubmissionAiReview, type Task, type TaskAccessMode, type TaskSubmission } from "../../drizzle/schema";
+import { files, groups, submissionAiReviews, taskSubmissions, tasks, users, type QuestionRow, type SubmissionAiReview, type Task, type TaskAccessMode, type TaskSubmission } from "../../drizzle/schema";
 import type { MaterialDetails } from "../../shared/materialTemplates";
+import { cleanPersonName } from "../../shared/personName";
 import type { StudentAnswer } from "../../shared/assessment";
 import { sendEmailInBackground } from "../_core/email";
 import { deleteMeta, saveMeta } from "../materials/meta";
@@ -286,6 +287,11 @@ function quizForStudent(rows: QuestionRow[], taskId: string): StudentQuestion[] 
   return freezeQuizQuestions(rows).map((q) => toStudentQuestion(q, `${taskId}:${q.id}`));
 }
 
+/** Inbox text for the teacher: who sent which task. */
+export function submissionNotice(studentName: string | null, taskTitle: string) {
+  return `${cleanPersonName(studentName) || "Tələbə"} — «${taskTitle}» tapşırığını göndərdi`;
+}
+
 /** The write half of a submission; callers have already decided the student may submit to `task`. */
 export async function submitToTask(studentId: number, task: Task, fileRefs: Array<{ fileId: string }>, answerText = "", quizAnswers?: Record<string, StudentAnswer>) {
   const db = requireDb();
@@ -320,7 +326,10 @@ export async function submitToTask(studentId: number, task: Task, fileRefs: Arra
     await db.insert(taskSubmissions).values({ id: nanoid(), taskId: assignmentId, studentId, status, files: filesJson, comment: text || null, submittedAt: now, firstSubmittedAt: now, ...quizPatch });
   }
   const ownerId = await workspaceOwnerId(task.providerWorkspaceId);
-  if (ownerId) await notifications.notify(ownerId, "Yeni təslim", "Tələbə tapşırıq göndərdi");
+  if (ownerId) {
+    const [student] = await db.select({ name: users.name }).from(users).where(eq(users.id, studentId)).limit(1);
+    await notifications.notify(ownerId, "Yeni təslim", submissionNotice(student?.name ?? null, task.title));
+  }
 
   const [row] = await db.select().from(taskSubmissions).where(and(eq(taskSubmissions.taskId, assignmentId), eq(taskSubmissions.studentId, studentId))).limit(1);
   await scheduleAiReview(row.id);

@@ -225,7 +225,7 @@ export const teacher = {
   "joinSource.EMAIL_INVITE": ["E-poçt dəvəti", "E-mail invite", "Приглашение по эл. почте"],
   "joinSource.TEACHER_ADDED": ["Müəllim əlavə edib", "Added by teacher", "Добавлен преподавателем"],
   "joinSource.TEACHER_APPROVED": ["Sorğu təsdiqlənib", "Request approved", "Запрос одобрен"],
-  "joinSource.SYLLABUS_REQUEST": ["Syllabus sorğusu qəbul edilib", "Syllabus request accepted", "Запрос по силлабусу принят"],
+  "joinSource.SYLLABUS_REQUEST": ["Sillabus sorğusu qəbul edilib", "Syllabus request accepted", "Запрос по силлабусу принят"],
   "joinSource.UNKNOWN": ["Naməlum", "Unknown", "Неизвестно"],
   "participants.viaGroup": ["Qrup: {group} · {via} · {date}", "Group: {group} · {via} · {date}", "Группа: {group} · {via} · {date}"],
   "participants.viaIndividual": ["Fərdi təyin edilib · {date}", "Assigned individually · {date}", "Назначен индивидуально · {date}"],
@@ -252,7 +252,7 @@ export const teacher = {
     "Автоматически принимать тех, кто уже был моим студентом",
   ],
   "groups.autoApproveKnownHint": [
-    "Başqa qrupunuzda olan və ya olmuş, yaxud syllabus-unuza qəbul edilmiş tələbə sorğusuz qoşulur. Son 24 saatda rədd etdiyiniz tələbə yenə gözləyir.",
+    "Başqa qrupunuzda olan və ya olmuş, yaxud sillabusunuza qəbul edilmiş tələbə sorğusuz qoşulur. Son 24 saatda rədd etdiyiniz tələbə yenə gözləyir.",
     "A student who is or was in another of your groups, or was admitted to one of your syllabi, joins without a request. Someone you declined in the last 24 hours still waits.",
     "Студент, который состоит или состоял в другой вашей группе или был допущен к вашему силлабусу, вступает без запроса. Отклонённый вами за последние 24 часа по-прежнему ждёт.",
   ],

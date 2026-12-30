@@ -369,9 +369,9 @@ const SYL_ACCESS: Record<ServerLocale, {
     body: "Müəlliminiz sizə öyrənmə yolu açdı. Birinci dərsdən başlayın.",
     bodyLater: (d) => `Giriş ${d} tarixində açılacaq.`,
     heading: "Sizə yeni syllabus açıldı",
-    intro: (s) => `Müəlliminiz sizə «${s}» syllabus-una giriş verdi. Dərslər ardıcıl açılır: birini tamamlayanda növbəti açılır.`,
+    intro: (s) => `Müəlliminiz sizə «${s}» sillabusuna giriş verdi. Dərslər ardıcıl açılır: birini tamamlayanda növbəti açılır.`,
     later: (d) => `Giriş ${d} tarixində başlayır.`,
-    button: "Syllabus-a bax",
+    button: "Sillabusa bax",
     footer: "Bu məktub Resulio tərəfindən avtomatik göndərilib, çünki müəlliminiz sizə syllabus açdı.",
   },
   en: {
@@ -451,7 +451,7 @@ export function syllabusUnlockedInApp(locale: ServerLocale, d: { syllabusTitle: 
 const SYL_APPROVAL: Record<ServerLocale, { title: string; one: (name: string, s: string) => string; many: (n: number, s: string) => string }> = {
   az: {
     title: "Təsdiq gözləyir",
-    one: (n, s) => `${n} «${s}» syllabus-unda növbəti mərhələyə keçmək üçün təsdiqinizi gözləyir.`,
+    one: (n, s) => `${n} «${s}» sillabusunda növbəti mərhələyə keçmək üçün təsdiqinizi gözləyir.`,
     many: (n, s) => `«${s}»: ${n} tələbə təsdiqinizi gözləyir.`,
   },
   en: {
@@ -670,7 +670,7 @@ const SYL_DONE: Record<ServerLocale, {
     title: (s) => `Təbriklər! «${s}» tamamlandı`,
     body: "Bütün dərsləri və tələbləri tamamladınız.",
     heading: "Syllabus tamamlandı",
-    intro: (s) => `Təbriklər! «${s}» syllabus-unun bütün dərslərini və tələblərini tamamladınız.`,
+    intro: (s) => `Təbriklər! «${s}» sillabusunun bütün dərslərini və tələblərini tamamladınız.`,
     code: (c) => `Tamamlanma kodu: ${c}`,
     button: "Nəticəyə bax",
     footer: "Bu məktub Resulio tərəfindən avtomatik göndərilib.",
@@ -729,28 +729,28 @@ const SYL_RISK: Record<ServerLocale, {
   footer: string;
 }> = {
   az: {
-    title: (n) => `Risk altında olan tələbələr: ${n}`,
+    title: (n) => `Sillabusdan geri qalan tələbələr: ${n}`,
     body: (s, names, more) => `«${s}»: ${names}${more > 0 ? ` və daha ${more} nəfər` : ""}.`,
-    heading: "Gündəlik risk xülasəsi",
-    intro: (s, n) => `«${s}» syllabus-unda ${n} tələbə risk altındadır (uzun müddət fəaliyyət yoxdur, qiymətləndirmədən keçməyib və ya qrupdan geri qalır).`,
+    heading: "Sillabus üzrə gündəlik xülasə",
+    intro: (s, n) => `«${s}» sillabusunda ${n} tələbə geri qalır (uzun müddət fəaliyyət yoxdur, yoxlamadan keçməyib və ya qrupdan geri qalır). Bu göstərici imtahan orta nəticəsindən ayrıdır.`,
     names: (names, more) => `${names}${more > 0 ? ` və daha ${more} nəfər` : ""}`,
     button: "Analitikaya bax",
-    footer: "Bu xülasəni bildiriş ayarlarından və ya syllabus analitikasından söndürə bilərsiniz.",
+    footer: "Bu xülasəni bildiriş ayarlarından və ya sillabusun analitikasından söndürə bilərsiniz.",
   },
   en: {
-    title: (n) => `Students at risk: ${n}`,
+    title: (n) => `Students behind in a course: ${n}`,
     body: (s, names, more) => `“${s}”: ${names}${more > 0 ? ` and ${more} more` : ""}.`,
-    heading: "Daily at-risk digest",
-    intro: (s, n) => `${n} students in the syllabus “${s}” are at risk (no recent activity, failed assessments, or falling behind the group).`,
+    heading: "Daily course digest",
+    intro: (s, n) => `${n} students are behind in the course “${s}” (no recent activity, failed checks, or falling behind the group). This is separate from the exam average.`,
     names: (names, more) => `${names}${more > 0 ? ` and ${more} more` : ""}`,
     button: "Open analytics",
     footer: "You can turn this digest off in notification settings or in the syllabus analytics.",
   },
   ru: {
-    title: (n) => `Студенты в зоне риска: ${n}`,
+    title: (n) => `Отстают по курсу: ${n}`,
     body: (s, names, more) => `«${s}»: ${names}${more > 0 ? ` и ещё ${more}` : ""}.`,
-    heading: "Ежедневная сводка по рискам",
-    intro: (s, n) => `В силлабусе «${s}» студентов в зоне риска: ${n} (нет активности, не сдана проверка или отставание от группы).`,
+    heading: "Ежедневная сводка по курсу",
+    intro: (s, n) => `Студентов, отстающих по курсу «${s}»: ${n} (нет активности, не сдана проверка или отставание от группы). Это отдельный показатель, не средний балл за экзамены.`,
     names: (names, more) => `${names}${more > 0 ? ` и ещё ${more}` : ""}`,
     button: "Открыть аналитику",
     footer: "Сводку можно отключить в настройках уведомлений или в аналитике силлабуса.",

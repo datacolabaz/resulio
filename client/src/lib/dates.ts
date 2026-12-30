@@ -110,7 +110,7 @@ export function formatDuration(seconds: number | null | undefined, locale: Local
   const h = Math.floor(s / 3600);
   const m = Math.floor((s % 3600) / 60);
   const sec = s % 60;
-  if (h) return translate(locale, "duration.hm", { h, m });
+  if (h) return m ? translate(locale, "duration.hm", { h, m }) : translate(locale, "duration.h", { h });
   if (m) return sec ? translate(locale, "duration.ms", { m, s: sec }) : translate(locale, "duration.m", { m });
   return translate(locale, "duration.s", { s: sec });
 }

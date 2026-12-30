@@ -1,6 +1,8 @@
 import { AssessmentActivity } from "@/components/ActivityCards";
-import { AppShell, EmptyState, Loading, Panel, StatCard } from "@/components/AppShell";
+import { AppShell, EmptyState, ErrorNote, Loading, Panel, StatCard } from "@/components/AppShell";
+import { PageError } from "@/components/PageError";
 import { StatusBadge } from "@/components/StatusBadge";
+import { SupportLegend, SupportRows, useSupportList } from "@/components/SupportList";
 import { WhatsNewCards } from "@/components/WhatsNew";
 import { TeacherHomeSyllabi } from "@/components/syllabus/CrossLinks";
 import { Button } from "@/components/ui/button";
@@ -16,29 +18,44 @@ export default function TeacherHome() {
   const dash = trpc.teacher.dashboard.useQuery();
   const groups = trpc.teacher.groups.list.useQuery();
   const pending = trpc.teacher.results.pendingReviews.useQuery({});
+  const support = useSupportList();
   const d = dash.data;
 
   return (
     <AppShell area="teaching">
-      {!d ? (
+      {dash.error && !d ? (
+        <PageError error={dash.error} backHref="/teacher" backLabel={t("ui.missing.home")} onRetry={() => void dash.refetch()} />
+      ) : !d ? (
         <Loading />
       ) : (
         <div className="space-y-6">
           <WhatsNewCards area="teaching" />
           <AssessmentActivity />
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
             <StatCard
               label={t("home.activeGroups")}
-              value={groups.data?.length ?? 0}
-              hint={t("common.studentsCount", { count: groups.data?.reduce((s, g) => s + g.studentCount, 0) ?? 0 })}
+              value={groups.data?.length ?? "…"}
+              hint={!groups.data ? undefined : t("common.studentsCount", { count: groups.data.reduce((s, g) => s + g.studentCount, 0) })}
             />
             <StatCard label={t("home.upcomingExams")} value={d.upcoming.length} hint={t("home.draftsCount", { count: d.drafts })} />
-            <StatCard label={t("home.averageScore")} value={`${d.averageScore}%`} />
-            <StatCard label={t("home.toReview")} value={pending.data?.length ?? 0} />
+            <StatCard label={t("home.averageScore")} value={d.resultCount ? `${d.averageScore}%` : "—"} hint={t("ui.average.hint")} />
+            <StatCard label={t("home.toReview")} value={pending.data?.length ?? "…"} />
           </div>
           <div className="grid gap-6 xl:grid-cols-3">
             <Panel className="xl:col-span-2" title={t("home.activeAndUpcoming")} action={<Link href="/teacher/assessments" className={linkClass}>{t("common.all")}</Link>}>
               {d.upcoming.length === 0 ? (
+                d.examCount > 0 ? (
+                <EmptyState
+                  title={t("ui.home.noActiveExams")}
+                  body={t("ui.home.noActiveExamsBody", { count: d.examCount })}
+                  action={
+                    <div className="flex flex-wrap justify-center gap-2">
+                      <Button asChild variant="outline"><Link href="/teacher/assessments">{t("ui.home.allExams")}</Link></Button>
+                      <Button asChild><Link href="/teacher/assessments/new">{t("nav.newExam")}</Link></Button>
+                    </div>
+                  }
+                />
+                ) : (
                 <EmptyState
                   title={t("home.noExams")}
                   body={t("home.noExamsBody")}
@@ -48,6 +65,7 @@ export default function TeacherHome() {
                     </Button>
                   }
                 />
+                )
               ) : (
                 <ul className="divide-y">
                   {d.upcoming.map((a) => (
@@ -63,18 +81,16 @@ export default function TeacherHome() {
               )}
             </Panel>
 
-            <Panel title={t("home.needsSupport")}>
-              {d.weakStudents.length === 0 ? (
-                <p className="text-sm text-muted-foreground">{t("home.noWeakStudents")}</p>
+            <Panel title={t("ui.support.title")}>
+              {support.error ? (
+                <ErrorNote error={support.error} />
+              ) : !support.data ? (
+                <Loading />
               ) : (
-                <ul className="space-y-2">
-                  {d.weakStudents.map((s) => (
-                    <li key={s.id} className="flex justify-between gap-3 text-sm">
-                      <span className="min-w-0 break-words">{s.name}</span>
-                      <span className="font-semibold text-destructive">{s.averageScore}%</span>
-                    </li>
-                  ))}
-                </ul>
+                <>
+                  <SupportLegend threshold={support.data.threshold} />
+                  {support.data.students.length ? <SupportRows students={support.data.students} /> : <p className="text-sm text-muted-foreground">{t("ui.support.none")}</p>}
+                </>
               )}
             </Panel>
           </div>
@@ -98,7 +114,7 @@ export default function TeacherHome() {
             </Panel>
             <Panel title={t("home.weakTopics")}>
               {d.weakTopics.length === 0 ? (
-                <p className="text-sm text-muted-foreground">{t("home.notEnoughData")}</p>
+                <p className="text-sm text-muted-foreground">{t(d.topicsJudged ? "analytics.noWeakTopics" : "home.notEnoughData")}</p>
               ) : (
                 <ul className="space-y-2 text-sm">
                   {d.weakTopics.map((tp) => (

@@ -1,30 +1,25 @@
-import { AppShell, Loading, Panel, Pill } from "@/components/AppShell";
+import { AppShell, Loading, Panel } from "@/components/AppShell";
 import { LessonFormDialog } from "@/components/lessons/LessonFormDialog";
+import { PageError } from "@/components/PageError";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { API_BASE } from "@/const";
 import { t } from "@/i18n/messages";
 import { errorText, fmtDateTime, fmtWindow } from "@/lib/format";
+import { lessonActions, shownLessonStatus } from "@/lib/lessonStatus";
 import { trpc } from "@/lib/trpc";
-import type { LessonStatus } from "@shared/lessonIntegration";
 import { useState } from "react";
 import { toast } from "sonner";
 import { useLocation, useParams } from "wouter";
-
-function statusPill(status: LessonStatus) {
-  const cls = status === "CANCELLED" ? "text-destructive" : status === "LIVE" ? "text-success" : "text-foreground-secondary";
-  return <Pill className={cls}>{t(`lessons.status.${status}`)}</Pill>;
-}
+import { confirmLessonCancel, confirmLessonDelete, LessonStatusBadge } from "./LessonsPage";
 
 export function LessonDetailPage() {
   const { id = "" } = useParams<{ id: string }>();
   const [, nav] = useLocation();
   const utils = trpc.useUtils();
   const detail = trpc.teacher.lessons.get.useQuery({ lessonId: id });
-  const students = trpc.teacher.students.useQuery();
   const connections = trpc.teacher.lessons.connections.status.useQuery();
   const connectedProviders = (connections.data ?? []).filter((c) => c.connected).map((c) => c.provider);
-  const nameOf = (userId: number) => students.data?.find((s) => s.id === userId)?.name ?? t("lessons.detail.userId", { id: userId });
   const [note, setNote] = useState("");
   const [editing, setEditing] = useState(false);
   const addNote = trpc.teacher.lessons.addNote.useMutation({
@@ -41,6 +36,13 @@ export function LessonDetailPage() {
     },
     onError: (e) => toast.error(errorText(e)),
   });
+  const cancel = trpc.teacher.lessons.cancel.useMutation({
+    onSuccess: () => {
+      toast.success(t("ui.lesson.cancelled"));
+      void utils.teacher.lessons.invalidate();
+    },
+    onError: (e) => toast.error(errorText(e)),
+  });
   const del = trpc.teacher.lessons.delete.useMutation({
     onSuccess: () => {
       toast.success(t("lessons.list.deleted"));
@@ -50,24 +52,38 @@ export function LessonDetailPage() {
     onError: (e) => toast.error(errorText(e)),
   });
 
+  if (detail.error)
+    return (
+      <AppShell area="teaching">
+        <PageError error={detail.error} backHref="/teacher/lessons" onRetry={() => void detail.refetch()} />
+      </AppShell>
+    );
   if (!detail.data) return <AppShell area="teaching"><Loading /></AppShell>;
   const { lesson, meeting, notes, attendance, records } = detail.data;
+  const can = lessonActions(lesson);
+  const status = shownLessonStatus(lesson);
 
   return (
-    <AppShell area="teaching">
+    <AppShell area="teaching" title={lesson.title}>
       <div className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-xl font-semibold">{lesson.title}</h1>
-          <div className="flex items-center gap-2">
-            {statusPill(lesson.status)}
-            <Button variant="outline" size="sm" onClick={() => setEditing(true)}>
-              {t("lessons.list.edit")}
-            </Button>
+          <LessonStatusBadge status={status} />
+          <div className="flex flex-wrap items-center gap-2">
+            {can.canEdit && (
+              <Button variant="outline" size="sm" onClick={() => setEditing(true)}>
+                {t("lessons.list.edit")}
+              </Button>
+            )}
+            {can.canCancel && (
+              <Button variant="outline" size="sm" disabled={cancel.isPending} onClick={() => confirmLessonCancel(lesson, () => cancel.mutate({ lessonId: id }))}>
+                {t("lessons.list.cancel")}
+              </Button>
+            )}
             <Button
               variant="outline"
               size="sm"
               disabled={del.isPending}
-              onClick={() => confirm(t("lessons.list.deleteConfirm")) && del.mutate({ lessonId: id })}
+              onClick={() => confirmLessonDelete(lesson, () => del.mutate({ lessonId: id }))}
             >
               {t("lessons.list.delete")}
             </Button>
@@ -76,12 +92,13 @@ export function LessonDetailPage() {
 
         <Panel title={t("lessons.detail.whenTitle")}>
           <p className="text-sm">{fmtWindow(lesson.startsAt, lesson.endsAt)}</p>
-          {meeting?.status === "CREATED" && lesson.status !== "CANCELLED" && (
+          {status === "ENDED" && <p className="mt-1 text-sm text-muted-foreground">{t("ui.lesson.endedNote")}</p>}
+          {meeting?.status === "CREATED" && can.canStart && (
             <Button asChild className="mt-3" size="sm">
               <a href={`${API_BASE}/api/lessons/${lesson.id}/join`}>{t("lessons.detail.startMeeting")}</a>
             </Button>
           )}
-          {meeting?.status === "FAILED" && (
+          {can.canRetryMeeting && meeting?.status === "FAILED" && (
             <div className="mt-2 space-y-2">
               <p className="text-sm text-destructive">{t("lessons.list.meetingFailed")}</p>
               {meeting.lastError && <p className="break-words text-xs text-muted-foreground">{meeting.lastError}</p>}
@@ -99,7 +116,7 @@ export function LessonDetailPage() {
             <ul className="divide-y text-sm">
               {attendance.map((a) => (
                 <li key={a.id} className="flex items-center justify-between gap-3 py-2">
-                  <span>{nameOf(a.userId)}</span>
+                  <span className="min-w-0 break-words">{a.name ?? t("ui.lesson.formerUser")}{a.isTeacher && <span className="text-muted-foreground"> · {t("ui.lesson.teacherTag")}</span>}</span>
                   <span className="text-muted-foreground">{a.joinedAt ? fmtDateTime(a.joinedAt) : "—"}</span>
                 </li>
               ))}

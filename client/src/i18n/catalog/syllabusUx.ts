@@ -3,7 +3,7 @@ import type { Entry } from "../types";
 /** Syllabus onboarding hints, cross-links from existing screens and change badges. Tuple order: [az, en, ru]. */
 export const syllabusUx = {
   "ux.teacherSteps.title": ["İş axını", "Workflow", "Порядок работы"],
-  "ux.teacherSteps.label": ["Syllabus üzərində iş addımları", "Syllabus workflow steps", "Шаги работы над силлабусом"],
+  "ux.teacherSteps.label": ["Sillabus üzərində iş addımları", "Syllabus workflow steps", "Шаги работы над силлабусом"],
   "ux.tstep.create": ["Yarat", "Create", "Создать"],
   "ux.tstep.organize": ["Modul və dərslər", "Modules and lessons", "Модули и уроки"],
   "ux.tstep.teach": ["Məzmun", "Content", "Содержимое"],
@@ -39,20 +39,20 @@ export const syllabusUx = {
   "ux.shint.progress": ["Kursu sona çatdırın", "Finish the course", "Завершите курс"],
 
   "ux.continue.title": ["Öyrənməyə davam et", "Continue learning", "Продолжить обучение"],
-  "ux.continue.all": ["Bütün syllabus-lar", "All syllabi", "Все силлабусы"],
+  "ux.continue.all": ["Bütün sillabuslar", "All syllabi", "Все силлабусы"],
   "ux.continue.more": ["Digər aktiv kurslar", "Other active courses", "Другие активные курсы"],
 
-  "ux.home.title": ["Syllabus-lar", "Syllabi", "Силлабусы"],
+  "ux.home.title": ["Sillabuslar", "Syllabi", "Силлабусы"],
   "ux.home.empty": [
     "Kursu modul və dərslərlə qurun, sonra qrupa açın.",
     "Build a course from modules and lessons, then open it to a group.",
     "Соберите курс из модулей и уроков и откройте его группе.",
   ],
-  "ux.home.create": ["Syllabus yarat", "Create a syllabus", "Создать силлабус"],
+  "ux.home.create": ["Sillabus yarat", "Create a syllabus", "Создать силлабус"],
 
-  "ux.group.title": ["Syllabus-lar", "Syllabi", "Силлабусы"],
+  "ux.group.title": ["Sillabuslar", "Syllabi", "Силлабусы"],
   "ux.group.empty": [
-    "Bu qrupa hələ syllabus açılmayıb. Syllabus-un «Giriş» bölməsindən qrupu əlavə edin.",
+    "Bu qrupa hələ sillabus açılmayıb. Sillabusun «Giriş» bölməsindən qrupu əlavə edin.",
     "No syllabus is open to this group yet. Add the group in a syllabus's Access tab.",
     "Этой группе пока не открыт ни один силлабус. Добавьте группу на вкладке «Доступ» силлабуса.",
   ],
@@ -60,7 +60,7 @@ export const syllabusUx = {
   "ux.group.completed": ["Bitirib: {count}", "Finished: {count}", "Завершили: {count}"],
   "ux.group.until": ["{at} tarixinədək", "Until {at}", "До {at}"],
   "ux.group.archived": ["Arxivdə", "Archived", "В архиве"],
-  "ux.group.open": ["Syllabus-a keç", "Open syllabus", "Открыть силлабус"],
+  "ux.group.open": ["Sillabusa keç", "Open syllabus", "Открыть силлабус"],
 
   "ux.change.NEW": ["Yeni", "New", "Новый"],
   "ux.change.UPDATED": ["Yenilənib", "Updated", "Обновлён"],
@@ -71,7 +71,7 @@ export const syllabusUx = {
   ],
 
   "ux.usedIn": [
-    "{count} syllabus-da istifadə olunur",
+    "{count} sillabusda istifadə olunur",
     "Used in {count} {count|syllabus|syllabi}",
     "Используется в {count} {count|силлабусе|силлабусах|силлабусах}",
   ],

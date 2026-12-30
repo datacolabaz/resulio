@@ -3,8 +3,8 @@ import type { Entry } from "../types";
 /** Claude connector (MCP): settings panel, consent page, admin subscription controls, errors. Tuple order: [az, en, ru]. */
 export const connector = {
   "connector.title": ["Claude inteqrasiyası", "AI Assistant (MCP)", "AI-ассистент (MCP)"],
-  "connector.statusActiveUntil": ["Status: Aktiv — {date}-yə qədər", "Status: Active — until {date}", "Статус: активна — до {date}"],
-  "connector.statusActiveForever": ["Status: Aktiv — Müddətsiz", "Status: Active — no end date", "Статус: активна — бессрочно"],
+  "connector.statusActiveUntil": ["Paketinizə daxildir: {date} tarixinədək", "Included in your plan until {date}", "Входит в ваш тариф до {date}"],
+  "connector.statusActiveForever": ["Paketinizə daxildir (müddətsiz)", "Included in your plan (no end date)", "Входит в ваш тариф (бессрочно)"],
   "connector.statusInactive": ["Status: Deaktiv", "Status: Inactive", "Статус: неактивна"],
   "connector.statusExpired": ["Status: Müddəti bitib", "Status: Expired", "Статус: срок истёк"],
   "connector.description": [

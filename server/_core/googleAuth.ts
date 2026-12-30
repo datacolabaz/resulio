@@ -1,4 +1,5 @@
 import { normalizeEmail } from "@shared/auth";
+import { cleanPersonName } from "@shared/personName";
 import { type ShareCampaign, type ShareChannel } from "@shared/shareTracking";
 import { parse as parseCookieHeader } from "cookie";
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "crypto";
@@ -295,7 +296,7 @@ export function registerGoogleAuthRoutes(app: Express) {
         provider: "google",
         providerAccountId: payload.sub,
         email: typeof payload.email === "string" ? normalizeEmail(payload.email) : null,
-        name: typeof payload.name === "string" ? payload.name : null,
+        name: typeof payload.name === "string" ? cleanPersonName(payload.name) : null,
         avatarUrl: typeof payload.picture === "string" ? payload.picture : null,
       });
       await completeSignIn(req, res, result, state);
