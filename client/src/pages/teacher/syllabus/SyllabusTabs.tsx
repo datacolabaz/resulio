@@ -1,3 +1,4 @@
+import { confirmThen } from "@/components/ConfirmDialog";
 import { EmptyState, ErrorNote, Loading, Panel, Pill } from "@/components/AppShell";
 import { StatusBadge } from "@/components/StatusBadge";
 import { CompletionRulesForm } from "@/components/syllabus/CompletionRulesForm";
@@ -62,7 +63,11 @@ export function SettingsTab({ tree }: { tree: Tree }) {
         <Button
           variant={archived ? "outline" : "destructive"}
           disabled={archive.isPending}
-          onClick={() => (archived || confirm(t("syllabus.settings.archiveConfirm"))) && archive.mutate({ id: s.id, archived: !archived })}
+          onClick={() => {
+            const run = () => archive.mutate({ id: s.id, archived: !archived });
+            if (archived) run();
+            else confirmThen({ body: t("syllabus.settings.archiveConfirm"), destructive: false }, run);
+          }}
         >
           {archived ? t("syllabus.settings.unarchive") : t("syllabus.settings.archive")}
         </Button>
@@ -120,7 +125,7 @@ export function VersionsTab({ tree }: { tree: Tree }) {
                   variant="outline"
                   className="mt-2"
                   disabled={move.isPending}
-                  onClick={() => confirm(t("syllabus.versions.moveConfirm", { label: v.label })) && move.mutate({ id: s.id, versionId: v.id, all: true })}
+                  onClick={() => confirmThen(t("syllabus.versions.moveConfirm", { label: v.label }), () => move.mutate({ id: s.id, versionId: v.id, all: true }))}
                 >
                   {t("syllabus.versions.moveAll", { label: v.label, count: othersEnrolled(v.id) })}
                 </Button>
@@ -259,7 +264,7 @@ export function AccessTab({ tree }: { tree: Tree }) {
                 {g.state !== "REVOKED" && (
                   <>
                     <Button size="sm" variant="outline" onClick={() => setDatesFor(g)}>{t("syllabus.access.editDates")}</Button>
-                    <Button size="sm" variant="outline" className="text-destructive" disabled={revoke.isPending} onClick={() => confirm(t("syllabus.access.revokeConfirm", { label: g.label })) && revoke.mutate({ id: s.id, grantId: g.id })}>
+                    <Button size="sm" variant="outline" className="text-destructive" disabled={revoke.isPending} onClick={() => confirmThen(t("syllabus.access.revokeConfirm", { label: g.label }), () => revoke.mutate({ id: s.id, grantId: g.id }))}>
                       {t("syllabus.access.revoke")}
                     </Button>
                   </>

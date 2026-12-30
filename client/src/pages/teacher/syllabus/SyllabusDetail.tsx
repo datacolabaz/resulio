@@ -1,8 +1,10 @@
+import { confirmThen } from "@/components/ConfirmDialog";
 import { EmptyState, ErrorNote, Loading, Panel, Pill } from "@/components/AppShell";
 import { CompletionRulesForm } from "@/components/syllabus/CompletionRulesForm";
 import { ModuleToggleAll, useOpenModules } from "@/components/syllabus/ModuleToggles";
 import { SortableList } from "@/components/syllabus/SortableList";
 import { TeacherWorkflow } from "@/components/syllabus/Workflow";
+import { PageError } from "@/components/PageError";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -159,7 +161,7 @@ function LessonRow({ tree, module, lesson, handle }: { tree: Tree; module: Modul
         <button
           type="button"
           className="rounded p-1.5 text-destructive hover:bg-danger-surface"
-          onClick={() => confirm(t("syllabus.lesson.deleteConfirm", { title: lesson.title })) && remove.mutate({ lessonId: lesson.id })}
+          onClick={() => confirmThen(t("syllabus.lesson.deleteConfirm", { title: lesson.title }), () => remove.mutate({ lessonId: lesson.id }))}
           aria-label={t("syllabus.lesson.delete", { title: lesson.title })}
         >
           <Trash2 className="h-4 w-4" aria-hidden />
@@ -272,7 +274,7 @@ function ModuleCard({ tree, module, handle, onEdit, open, onToggle }: { tree: Tr
           <button
             type="button"
             className="rounded p-1.5 text-destructive hover:bg-danger-surface"
-            onClick={() => confirm(t("syllabus.module.deleteConfirm", { title: module.title })) && remove.mutate({ moduleId: module.id })}
+            onClick={() => confirmThen(t("syllabus.module.deleteConfirm", { title: module.title }), () => remove.mutate({ moduleId: module.id }))}
             aria-label={t("syllabus.module.delete", { title: module.title })}
           >
             <Trash2 className="h-4 w-4" aria-hidden />
@@ -405,7 +407,7 @@ function DetailBody({ id }: { id: string }) {
     });
   };
   if (tree.isLoading) return <Loading />;
-  if (tree.error || !tree.data) return <ErrorNote error={tree.error} />;
+  if (tree.error || !tree.data) return <PageError error={tree.error} backHref="/teacher/syllabus" onRetry={() => void tree.refetch()} />;
   const s = tree.data.syllabus;
   const archived = !!s.archivedAt;
   const waiting = canGrade ? (practice.data?.waiting ?? 0) + (approvals.data?.length ?? 0) : 0;

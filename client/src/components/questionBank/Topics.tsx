@@ -1,3 +1,4 @@
+import { confirmThen } from "@/components/ConfirmDialog";
 import { Loading } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
@@ -332,7 +333,7 @@ function TopicActions({ topic, onRename, remove }: { topic: TopicRow; onRename: 
         aria-label={t("qbank.topics.deleteLabel", { name: topic.name })}
         title={empty ? undefined : t("qbank.topics.notEmpty")}
         disabled={remove.isPending || !empty}
-        onClick={() => confirm(t(topic.kind === "SUBJECT" ? "qbank.topics.deleteSubjectConfirm" : "qbank.topics.deleteSectionConfirm", { name: topic.name })) && remove.mutate({ id: topic.id })}
+        onClick={() => confirmThen(t(topic.kind === "SUBJECT" ? "qbank.topics.deleteSubjectConfirm" : "qbank.topics.deleteSectionConfirm", { name: topic.name }), () => remove.mutate({ id: topic.id }))}
       >
         <Trash2 className="h-4 w-4" aria-hidden />
       </Button>

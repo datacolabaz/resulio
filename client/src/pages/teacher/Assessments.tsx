@@ -1,8 +1,10 @@
+import { confirmThen } from "@/components/ConfirmDialog";
 import { DistributionChart, QuestionStatsTable, RankingTable, TopicBars } from "@/components/AnalyticsBlocks";
 import { AppShell, ChoiceChip, EmptyState, ErrorNote, Loading, Panel, Pill, StatCard } from "@/components/AppShell";
 import { ResponsiveTable, type ResponsiveColumn } from "@/components/ResponsiveTable";
 import { ShareBox, ShareFunnelSummary } from "@/components/ShareBox";
 import { StatusBadge } from "@/components/StatusBadge";
+import { PageError } from "@/components/PageError";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -24,7 +26,7 @@ import { liveStatus, VERSION_STATUS } from "@/lib/status";
 import { ParticipantsReport } from "@/pages/teacher/Participants";
 import { attemptLabel, earlierVariantRows, variantLabel } from "@/lib/attemptLabel";
 import { Info, PencilLine, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Link, useLocation, useParams, useSearch } from "wouter";
 
@@ -74,6 +76,8 @@ export function AssessmentsPage() {
 
         {list.isLoading ? (
           <Loading />
+        ) : list.error ? (
+          <PageError error={list.error} backHref="/teacher" backLabel={t("ui.missing.home")} onRetry={() => void list.refetch()} />
         ) : !list.data?.length ? (
           <EmptyState title={t("assessment.empty")} body={t("assessment.emptyBody")} />
         ) : (
@@ -124,6 +128,7 @@ export function AssessmentDetailPage() {
   const detail = trpc.teacher.assessments.detail.useQuery({ id });
   const initialTab = new URLSearchParams(useSearch()).get("tab");
   const [tab, setTab] = useState(initialTab ?? "overview");
+  useEffect(() => setTab(initialTab ?? "overview"), [initialTab]);
   const [publishOpen, setPublishOpen] = useState(false);
   const publish = trpc.teacher.assessments.publish.useMutation({
     onSuccess: (v) => {
@@ -144,7 +149,7 @@ export function AssessmentDetailPage() {
   return (
     <AppShell area="teaching" title={a?.title}>
       {detail.error ? (
-        <ErrorNote error={detail.error} />
+        <PageError error={detail.error} backHref="/teacher/assessments" onRetry={() => void detail.refetch()} />
       ) : !a ? (
         <Loading />
       ) : (
@@ -162,8 +167,13 @@ export function AssessmentDetailPage() {
               {a.status !== "CLOSED" && (a.hasDraftChanges || !a.currentVersionId) && (
                 <Button onClick={() => setPublishOpen(true)}>{a.currentVersionId ? t("assessment.publishNew") : t("assessment.publish")}</Button>
               )}
-              {a.status === "PUBLISHED" && (
-                <Button variant="outline" onClick={() => confirm(t("assessment.closeConfirm")) && close.mutate({ id })}>{t("common.close")}</Button>
+              {a.status === "PUBLISHED" && a.liveStatus === "COMPLETED" && (
+                <Button asChild variant="outline">
+                  <Link href={`/teacher/assessments/${a.id}/edit?step=rules`}>{t("ui.exam.extend")}</Link>
+                </Button>
+              )}
+              {a.status === "PUBLISHED" && a.liveStatus !== "COMPLETED" && (
+                <Button variant="outline" onClick={() => confirmThen({ title: t("ui.exam.close"), subject: { name: a.title, detail: fmtWindow(a.startAt, a.endAt) }, body: t("assessment.closeConfirm"), confirmLabel: t("ui.exam.close") }, () => close.mutate({ id }))}>{t("ui.exam.close")}</Button>
               )}
             </div>
           </div>
@@ -418,7 +428,7 @@ function OverviewStats({ id, enabled }: { id: string; enabled: boolean }) {
   const s = stats.data;
   if (!enabled || !s) return null;
   return (
-    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
       <StatCard label={t("common.participation")} value={`${s.participationRate}%`} hint={t("assessment.stat.completedOf", { done: s.completedCount, total: s.assignedCount })} />
       <StatCard label={t("home.averageScore")} value={`${s.averageScore}%`} hint={t("assessment.stat.medianHint", { value: `${s.medianScore}%` })} />
       <StatCard label={t("assessment.stat.highLow")} value={`${s.highestScore}% / ${s.lowestScore}%`} />
@@ -538,7 +548,7 @@ export function AssessmentAnalytics({ id }: { id: string }) {
   const onToggleFlag = (q: { sourceQuestionId: string; flagged: boolean }) => setFlagged.mutate({ id: q.sourceQuestionId, flagged: q.flagged });
   return (
     <div className="space-y-5">
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label={t("common.participation")} value={`${stats.data.participationRate}%`} hint={`${stats.data.completedCount}/${stats.data.assignedCount}`} />
         <StatCard label={t("assessment.stat.completion")} value={`${stats.data.completionRate}%`} hint={t("assessment.stat.startedCount", { count: stats.data.startedCount })} />
         <StatCard label={t("assessment.stat.avgMedian")} value={`${stats.data.averageScore}% / ${stats.data.medianScore}%`} />

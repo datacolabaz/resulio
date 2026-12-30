@@ -2,16 +2,16 @@ import type { Entry } from "../types";
 
 /** Syllabus learning (student path, lesson player) and the teacher's Students tab. Tuple order: [az, en, ru]. */
 export const syllabusLearn = {
-  "nav.mySyllabi": ["Mənim syllabus-larım", "My syllabi", "Мои силлабусы"],
+  "nav.mySyllabi": ["Mənim sillabuslarım", "My syllabi", "Мои силлабусы"],
 
   "learn.listIntro": [
     "Kurslarınız modul və dərslərlə: növbəti addım, irəliləyiş və nəticələr bir yerdə.",
     "Your courses by module and lesson: next step, progress and results in one place.",
     "Ваши курсы по модулям и урокам: следующий шаг, прогресс и результаты в одном месте.",
   ],
-  "learn.emptyTitle": ["Hələ syllabus yoxdur", "No syllabus yet", "Пока нет силлабусов"],
+  "learn.emptyTitle": ["Hələ sillabus yoxdur", "No syllabus yet", "Пока нет силлабусов"],
   "learn.emptyBody": [
-    "Müəllim sizə və ya qrupunuza syllabus açanda burada görünəcək.",
+    "Müəllim sizə və ya qrupunuza sillabus açanda burada görünəcək.",
     "When a teacher opens a syllabus for you or your group, it will appear here.",
     "Когда преподаватель откроет силлабус вам или вашей группе, он появится здесь.",
   ],
@@ -104,7 +104,7 @@ export const syllabusLearn = {
   "learn.lock.all": ["Əvvəlcə bütün modulları tamamlayın", "Complete all modules first", "Сначала завершите все модули"],
   "learn.lockedLesson": ["Bu dərs hələ bağlıdır.", "This lesson is still locked.", "Этот урок пока закрыт."],
 
-  "learn.completedTitle": ["Syllabus tamamlandı", "Syllabus completed", "Силлабус завершён"],
+  "learn.completedTitle": ["Sillabus tamamlandı", "Syllabus completed", "Силлабус завершён"],
   "learn.completedBody": ["Təbriklər! Bütün tələbləri yerinə yetirdiniz.", "Congratulations! You have met every requirement.", "Поздравляем! Вы выполнили все требования."],
   "learn.cert.date": ["Tarix", "Date", "Дата"],
   "learn.cert.overall": ["Ümumi nəticə", "Overall", "Общий результат"],
@@ -145,7 +145,7 @@ export const syllabusLearn = {
     "Преподаватель закрыл доступ. Прогресс виден, но материалы закрыты.",
   ],
   "learn.ended.NONE": [
-    "Artıq bu syllabus-a girişiniz yoxdur. İrəliləyişiniz saxlanılıb.",
+    "Artıq bu sillabusa girişiniz yoxdur. İrəliləyişiniz saxlanılıb.",
     "You no longer have access to this syllabus. Your progress is kept.",
     "У вас больше нет доступа к этому силлабусу. Прогресс сохранён.",
   ],
@@ -211,7 +211,7 @@ export const syllabusLearn = {
 
   "syllabus.tab.students": ["Tələbələr", "Students", "Студенты"],
   "syllabus.students.title": ["Tələbələrin irəliləyişi", "Student progress", "Прогресс студентов"],
-  "syllabus.students.notPublishedTitle": ["Syllabus hələ dərc olunmayıb", "The syllabus is not published yet", "Силлабус ещё не опубликован"],
+  "syllabus.students.notPublishedTitle": ["Sillabus hələ dərc olunmayıb", "The syllabus is not published yet", "Силлабус ещё не опубликован"],
   "syllabus.students.notPublishedBody": [
     "Dərc edib giriş verdikdən sonra tələbələrin irəliləyişi burada görünəcək.",
     "Once you publish and grant access, student progress will appear here.",
@@ -223,7 +223,7 @@ export const syllabusLearn = {
   "syllabus.students.queueTitle": ["Təsdiq gözləyənlər ({count})", "Awaiting approval ({count})", "Ожидают подтверждения ({count})"],
   "syllabus.students.approval.lesson": ["Dərs: {title}", "Lesson: {title}", "Урок: {title}"],
   "syllabus.students.approval.module": ["Modul: {title}", "Module: {title}", "Модуль: {title}"],
-  "syllabus.students.approval.syllabus": ["Bütün syllabus", "Whole syllabus", "Весь силлабус"],
+  "syllabus.students.approval.syllabus": ["Bütün sillabus", "Whole syllabus", "Весь силлабус"],
   "syllabus.students.approve": ["Təsdiqlə", "Approve", "Подтвердить"],
   "syllabus.students.return": ["Geri qaytar", "Return", "Вернуть"],
   "syllabus.students.approved": ["Təsdiqləndi", "Approved", "Подтверждено"],
@@ -248,9 +248,9 @@ export const syllabusLearn = {
   "syllabus.students.markGroup": ["Bütün qrup üçün", "For the whole group", "Для всей группы"],
   "syllabus.students.marked": ["{count} tələbə üçün qeyd edildi", "Marked for {count} {count|student|students}", "Отмечено для {count} {count|студента|студентов|студентов}"],
 
-  "builder.backToSyllabus": ["Syllabus-a qayıt", "Back to the syllabus", "Вернуться к силлабусу"],
+  "builder.backToSyllabus": ["Sillabusa qayıt", "Back to the syllabus", "Вернуться к силлабусу"],
   "builder.syllabusPublishHint": [
-    "Syllabus-da istifadə üçün qiymətləndirməni dərc edin. Syllabus dərc anındakı sualları saxlayır; sonrakı düzəlişlər tələbələrə syllabus-un dəyişikliklərini göndərdikdə çatır.",
+    "Sillabusda istifadə üçün qiymətləndirməni dərc edin. Sillabus dərc anındakı sualları saxlayır; sonrakı düzəlişlər tələbələrə sillabusun dəyişikliklərini göndərdikdə çatır.",
     "Publish the assessment to use it in the syllabus. The syllabus keeps the questions as they were when it was published; later edits reach students when you send the syllabus changes.",
     "Опубликуйте оценивание, чтобы использовать его в силлабусе. Силлабус хранит вопросы в том виде, в каком они были при публикации; последующие правки дойдут до студентов после отправки изменений силлабуса.",
   ],

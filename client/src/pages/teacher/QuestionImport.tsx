@@ -1,3 +1,4 @@
+import { confirmThen } from "@/components/ConfirmDialog";
 import { AiQuotaNote } from "@/components/AiQuotaNote";
 import { AiSourcePicker, AI_SOURCE_MAX_FILES } from "@/components/AiSourcePicker";
 import { AppShell, ErrorNote, Loading, Panel } from "@/components/AppShell";
@@ -5,6 +6,7 @@ import { draftFromQuestion, QuestionEditor } from "@/components/QuestionEditor";
 import { QuestionPreview } from "@/components/questionBank/QuestionPreview";
 import { SectionPicker, SectionSelect, topicSelectClass, useTopics, type TopicRow } from "@/components/questionBank/Topics";
 import { StatusBadge, type Tone } from "@/components/StatusBadge";
+import { PageError } from "@/components/PageError";
 import { Button } from "@/components/ui/button";
 import { isMessageKey, t, type MessageKey } from "@/i18n/messages";
 import { errorText, fmtDateTime, questionTypeLabel } from "@/lib/format";
@@ -167,7 +169,7 @@ function JobRow({ job, topics }: { job: Job; topics: TopicRow[] }) {
             {t("qimport.retry")}
           </Button>
         )}
-        <Button size="sm" variant="ghost" className="text-destructive" disabled={remove.isPending} onClick={() => confirm(t("qimport.removeConfirm")) && remove.mutate({ id: job.id })}>
+        <Button size="sm" variant="ghost" className="text-destructive" disabled={remove.isPending} onClick={() => confirmThen(t("qimport.removeConfirm"), () => remove.mutate({ id: job.id }))}>
           <Trash2 className="mr-1 h-4 w-4" aria-hidden />
           {t("common.delete")}
         </Button>
@@ -512,7 +514,7 @@ export function QuestionImportReviewPage() {
         {detail.isLoading ? (
           <Loading />
         ) : detail.error || !data || !job ? (
-          <ErrorNote error={detail.error} />
+          <PageError error={detail.error} backHref={LIST_PATH} onRetry={() => void detail.refetch()} />
         ) : (
           <>
             <Panel>

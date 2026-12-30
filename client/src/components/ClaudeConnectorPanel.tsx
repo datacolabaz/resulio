@@ -1,4 +1,5 @@
 import { Panel } from "@/components/AppShell";
+import { StatusBadge } from "@/components/StatusBadge";
 import { Button } from "@/components/ui/button";
 import { t } from "@/i18n/messages";
 import { errorText, fmtDay, fmtRelative } from "@/lib/format";
@@ -85,8 +86,11 @@ export function ClaudeConnectorPanel() {
 
   return (
     <Panel id={PANEL_ID} title={t("connector.title")} className="scroll-mt-20">
-      <p className="text-sm font-medium">{statusText(entitlement)}</p>
-      <p className="mt-1 text-sm text-muted-foreground">{t("connector.description")}</p>
+      <div className="flex flex-wrap items-center gap-2">
+        <StatusBadge tone={clients.length ? "success" : "neutral"}>{clients.length ? t("ui.connector.apps", { count: clients.length }) : t("ui.connector.noApps")}</StatusBadge>
+        <span className="text-sm text-foreground-secondary">{statusText(entitlement)}</span>
+      </div>
+      <p className="mt-2 text-sm text-muted-foreground">{t("connector.description")}</p>
       <Button className="mt-4 w-full sm:w-auto" onClick={() => void connect()}>
         <ExternalLink className="h-4 w-4" aria-hidden />
         {t("connector.connect")}

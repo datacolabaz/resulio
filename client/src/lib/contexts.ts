@@ -1,4 +1,5 @@
 import { t } from "@/i18n/messages";
+import { fmtDay } from "@/lib/format";
 import type { RouterOutputs } from "@/lib/trpc";
 
 export type Me = NonNullable<RouterOutputs["auth"]["me"]>;
@@ -26,6 +27,14 @@ export function availableContexts(user: Me): UiContext[] {
 export function entryPath(user: Me, returnTo = "/app") {
   if (returnTo !== "/app") return returnTo;
   return user.defaultContext ? CONTEXT_HOME[user.defaultContext] : "/welcome";
+}
+
+/** Tells spaces with the same title apart: the public name when it differs, and the creation day. */
+export function workspaceDetail(w: Me["workspaces"][number], all: Me["workspaces"]): string {
+  const same = all.filter((x) => x.title === w.title);
+  if (same.length < 2) return "";
+  const created = w.createdAt ? t("ui.workspaceCreated", { date: fmtDay(w.createdAt) }) : "";
+  return [w.publicDisplayName !== w.title ? w.publicDisplayName : null, created].filter(Boolean).join(" · ");
 }
 
 const WORKSPACE_KEY = "resulio.workspace";

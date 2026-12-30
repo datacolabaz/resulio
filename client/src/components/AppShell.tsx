@@ -14,7 +14,7 @@ import {
 import { themeLabel, useTheme, type ThemePreference } from "@/contexts/ThemeContext";
 import { useI18n } from "@/i18n/locale";
 import { LOCALE_NAMES, supportedLocales, t, type MessageKey } from "@/i18n/messages";
-import { availableContexts, CONTEXT_HOME, contextLabel, getActiveWorkspaceId, setActiveWorkspaceId, type UiContext } from "@/lib/contexts";
+import { availableContexts, CONTEXT_HOME, contextLabel, getActiveWorkspaceId, setActiveWorkspaceId, workspaceDetail, type UiContext } from "@/lib/contexts";
 import { errorText, fmtDateTime } from "@/lib/format";
 import { notificationTarget } from "@/lib/notificationLink";
 import { trpc } from "@/lib/trpc";
@@ -50,7 +50,8 @@ import {
   Video,
   X,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
+import { toast } from "sonner";
 import { Link, useLocation } from "wouter";
 
 const CONTEXT_ICON: Record<UiContext, typeof LayoutDashboard> = {
@@ -66,6 +67,16 @@ export const THEME_OPTIONS: { value: ThemePreference; icon: typeof Sun }[] = [
 ];
 
 type NavItem = { href: string; label: string; icon: typeof LayoutDashboard; exact?: boolean; isNew?: boolean };
+
+/** Teacher menu headings; an item without an entry (the home page) stands above the first heading. */
+const TEACHER_GROUPS: { key: MessageKey; hrefs: string[] }[] = [
+  { key: "ui.nav.teaching", hrefs: ["/teacher/assessments", "/teacher/groups", "/teacher/lessons", "/teacher/assignments", "/teacher/syllabus", "/teacher/library", "/teacher/coach-shares"] },
+  { key: "ui.nav.results", hrefs: ["/teacher/results", "/teacher/analytics", "/teacher/growth"] },
+  { key: "ui.nav.account", hrefs: ["/teacher/usage", "/partner", "/settings"] },
+];
+
+/** `inbox.list` returns at most this many rows. */
+const INBOX_PAGE = 100;
 
 const TEACHER_NAV: { href: string; key: MessageKey; icon: typeof LayoutDashboard; exact?: boolean }[] = [
   { href: "/teacher", key: "nav.home", icon: LayoutDashboard, exact: true },
@@ -185,8 +196,15 @@ export function AppShell({
   const drawer = useRef<HTMLElement>(null);
   const utils = trpc.useUtils();
   const notes = trpc.inbox.list.useQuery(undefined, { refetchInterval: 60_000 });
-  const markRead = trpc.inbox.read.useMutation({ onSuccess: () => utils.inbox.list.invalidate() });
-  const unread = notes.data?.filter((n) => !n.read).length ?? 0;
+  const refreshInbox = () => utils.inbox.invalidate();
+  const markRead = trpc.inbox.read.useMutation({ onSuccess: refreshInbox });
+  const markAllRead = trpc.inbox.readAll.useMutation({ onSuccess: refreshInbox, onError: (e) => toast.error(errorText(e)) });
+  const listUnread = notes.data?.filter((n) => !n.read).length ?? 0;
+  // The list is capped, so older unread notices are counted separately, and only when they can exist.
+  const olderPossible = (notes.data?.length ?? 0) >= INBOX_PAGE && listUnread < INBOX_PAGE;
+  const unreadTotal = trpc.inbox.unreadCount.useQuery(undefined, { enabled: olderPossible, staleTime: 5 * 60_000 });
+  const unread = olderPossible ? Math.max(listUnread, unreadTotal.data ?? 0) : listUnread;
+  const unreadLabel = unread > 99 ? "99+" : String(unread);
   const openNote = (n: { id: string; read: boolean; path: string | null }) => {
     if (!n.read) markRead.mutate({ id: n.id });
     const target = notificationTarget(n.path);
@@ -268,6 +286,14 @@ export function AppShell({
   const isActive = (i: NavItem) => (i.exact ? location === i.href : location === i.href || location.startsWith(`${i.href}/`));
   const title = titleOverride ?? items.find(isActive)?.label ?? "Resulio";
   const menuHasNew = items.some((i) => i.isNew);
+  useEffect(() => {
+    const previous = document.title;
+    document.title = title === "Resulio" ? title : `${title} — Resulio`;
+    return () => {
+      document.title = previous;
+    };
+  }, [title]);
+  const groupOf = (href: string) => (area === "teaching" ? TEACHER_GROUPS.find((g) => g.hrefs.includes(href)) : undefined);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -307,21 +333,25 @@ export function AppShell({
               </Link>
             </div>
           )}
-          <nav aria-label={t("shell.primaryNav")} className="flex-1 space-y-1 overflow-y-auto px-3 pb-6">
-            {items.map((item) => {
+          <nav aria-label={t("shell.primaryNav")} className="sidebar-scroll flex-1 overflow-y-auto px-3 pb-6">
+            {items.map((item, index) => {
               const active = isActive(item);
+              const group = groupOf(item.href);
+              const heading = group && group !== groupOf(items[index - 1]?.href ?? "") ? group : null;
               return (
+                <Fragment key={item.href}>
+                {heading && <p className="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-sidebar-muted">{t(heading.key)}</p>}
                 <Link
-                  key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
                   aria-current={active ? "page" : undefined}
-                  className={`relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm focus-visible:outline-2 focus-visible:outline-sidebar-ring ${active ? "bg-sidebar-accent font-semibold text-sidebar-accent-foreground before:absolute before:inset-y-2 before:left-0 before:w-1 before:rounded-full before:bg-sidebar-primary" : "text-sidebar-foreground hover:bg-sidebar-accent/60"}`}
+                  className={`relative flex items-center gap-3 rounded-xl px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-sidebar-ring ${active ? "bg-sidebar-accent font-semibold text-sidebar-accent-foreground before:absolute before:inset-y-2 before:left-0 before:w-1 before:rounded-full before:bg-sidebar-primary" : "text-sidebar-foreground hover:bg-sidebar-accent/60"}`}
                 >
                   <item.icon className={`h-4 w-4 shrink-0 ${active ? "text-sidebar-primary" : ""}`} aria-hidden />
                   {item.label}
                   {item.isNew && <NewBadge className="ml-auto" />}
                 </Link>
+                </Fragment>
               );
             })}
           </nav>
@@ -330,6 +360,7 @@ export function AppShell({
             <div className="truncate" title={user?.email ?? undefined}>{user?.email}</div>
             {area && <div className="mt-1 uppercase tracking-wide text-sidebar-primary">{contextLabel(area)}</div>}
             {area === "teaching" && activeWorkspace && <div className="truncate text-sidebar-foreground" title={activeWorkspace.title}>{activeWorkspace.title}</div>}
+            {area === "teaching" && activeWorkspace && workspaceDetail(activeWorkspace, user?.workspaces ?? []) && <div className="break-words">{workspaceDetail(activeWorkspace, user?.workspaces ?? [])}</div>}
           </div>
         </aside>
         <div className="flex min-w-0 flex-1 flex-col">
@@ -358,20 +389,34 @@ export function AppShell({
                   onClick={() => setInboxOpen((v) => !v)}
                   className="relative rounded-full p-2 hover:bg-muted"
                   aria-expanded={inboxOpen}
-                  aria-label={unread > 0 ? t("shell.notificationsUnread", { count: unread }) : t("shell.notifications")}
+                  aria-label={unread > 0 ? t("shell.notificationsUnread", { count: unreadLabel }) : t("shell.notifications")}
                 >
                   <Bell className="h-5 w-5" aria-hidden />
                   {unread > 0 && (
                     <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-semibold leading-none text-destructive-foreground" aria-hidden>
-                      {unread}
+                      {unreadLabel}
                     </span>
                   )}
                 </button>
                 {inboxOpen && (
                   <div role="region" aria-label={t("shell.notifications")} className="absolute right-0 top-11 z-50 w-80 max-w-[calc(100vw-2rem)] rounded-2xl border bg-popover p-2 text-popover-foreground shadow-overlay">
-                    <div className="px-2 py-1 text-sm font-semibold">{t("shell.notifications")}</div>
+                    <div className="flex items-center justify-between gap-2 px-2 pb-2 pt-1">
+                      <span className="text-sm font-semibold">{t("shell.notifications")}</span>
+                      {unread > 0 && (
+                        <button
+                          type="button"
+                          disabled={markAllRead.isPending}
+                          onClick={() => markAllRead.mutate()}
+                          className="rounded-md px-1.5 py-1 text-xs font-medium text-link hover:bg-muted disabled:opacity-60"
+                        >
+                          {t("ui.inbox.readAll")}
+                        </button>
+                      )}
+                    </div>
                     <div className="max-h-80 overflow-y-auto">
-                      {(notes.data ?? []).length === 0 && <div className="p-4 text-center text-sm text-muted-foreground">{t("shell.noNotifications")}</div>}
+                      {notes.isLoading && <Loading />}
+                      {notes.error && <ErrorNote error={notes.error} />}
+                      {notes.data?.length === 0 && <div className="p-4 text-center text-sm text-muted-foreground">{t("shell.noNotifications")}</div>}
                       {(notes.data ?? []).map((n) => (
                         <button
                           key={n.id}
@@ -379,11 +424,15 @@ export function AppShell({
                           onClick={() => openNote(n)}
                           className={`block w-full rounded-xl px-3 py-2 text-left text-sm hover:bg-muted ${n.read ? "text-muted-foreground" : ""}`}
                         >
-                          <div className="font-medium">{n.title}</div>
-                          <div className="text-xs">{n.body}</div>
+                          <div className="flex items-start gap-2 font-medium">
+                            <span className="min-w-0 flex-1 break-words">{n.title}</span>
+                            {!n.read && <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand" role="img" aria-label={t("ui.inbox.unreadMark")} />}
+                          </div>
+                          <div className="break-words text-xs">{n.body}</div>
                           <div className="text-xs text-muted-foreground">{fmtDateTime(n.createdAt)}</div>
                         </button>
                       ))}
+                      {(notes.data?.length ?? 0) >= INBOX_PAGE && <p className="px-3 py-2 text-xs text-muted-foreground">{t("ui.inbox.latest", { count: INBOX_PAGE })}</p>}
                     </div>
                   </div>
                 )}
@@ -431,7 +480,10 @@ export function AppShell({
                             nav("/teacher");
                           }}
                         >
-                          <span className={`truncate ${w.id === activeWorkspace?.id ? "font-semibold" : ""}`}>{w.title}</span>
+                          <span className="min-w-0">
+                            <span className={`block truncate ${w.id === activeWorkspace?.id ? "font-semibold" : ""}`}>{w.title}</span>
+                            {workspaceDetail(w, user.workspaces) && <span className="block truncate text-xs text-muted-foreground">{workspaceDetail(w, user.workspaces)}</span>}
+                          </span>
                           {w.id === activeWorkspace?.id && <Check className="ml-auto h-4 w-4" aria-label={t("common.active")} />}
                         </DropdownMenuItem>
                       ))}
@@ -471,7 +523,7 @@ export function AppShell({
               </DropdownMenu>
             </div>
           </header>
-          <main id="main" className="flex-1 p-4 md:p-8">{children}</main>
+          <main id="main" className="min-w-0 flex-1 p-4 md:p-8">{children}</main>
         </div>
       </div>
     </div>
@@ -480,9 +532,9 @@ export function AppShell({
 
 export function StatCard({ label, value, hint }: { label: string; value: string | number; hint?: string }) {
   return (
-    <div className="min-w-0 rounded-2xl border border-border bg-card p-5">
-      <div className="text-xs uppercase tracking-wide text-muted-foreground">{label}</div>
-      <div className="mt-2 break-words font-[family-name:var(--font-display)] text-3xl">{value}</div>
+    <div className="min-w-0 rounded-2xl border border-border bg-card p-4 sm:p-5">
+      <div className="break-words text-xs uppercase tracking-wide text-muted-foreground">{label}</div>
+      <div className="mt-2 break-words font-[family-name:var(--font-display)] text-2xl sm:text-3xl">{value}</div>
       {hint && <div className="mt-1 text-sm text-muted-foreground">{hint}</div>}
     </div>
   );

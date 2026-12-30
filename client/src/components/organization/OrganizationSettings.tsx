@@ -1,4 +1,5 @@
 import { Panel } from "@/components/AppShell";
+import { confirmThen } from "@/components/ConfirmDialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { t } from "@/i18n/messages";
@@ -108,7 +109,7 @@ function MemberList({ members, departments, onChanged }: { members: MemberRow[];
                 size="sm"
                 disabled={remove.isPending}
                 onClick={() => {
-                  if (confirm(t("org.members.removeConfirm"))) remove.mutate({ memberId: m.id });
+                  confirmThen(t("org.members.removeConfirm"), () => remove.mutate({ memberId: m.id }));
                 }}
               >
                 {t("org.members.remove")}
@@ -267,7 +268,7 @@ function DepartmentList({ departments, onChanged }: { departments: DepartmentRow
                     size="sm"
                     disabled={remove.isPending}
                     onClick={() => {
-                      if (confirm(t("org.departments.removeConfirm"))) remove.mutate({ departmentId: d.id });
+                      confirmThen(t("org.departments.removeConfirm"), () => remove.mutate({ departmentId: d.id }));
                     }}
                   >
                     {t("org.departments.remove")}

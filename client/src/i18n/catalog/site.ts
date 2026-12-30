@@ -25,7 +25,7 @@ export const site = {
   ],
   "site.meta.faq.title": ["Resulio — tez-tez verilən suallar", "Resulio — frequently asked questions", "Resulio — частые вопросы"],
   "site.meta.faq.description": [
-    "Resulio haqqında suallar və cavablar: sual tipləri, KSQ və BSQ, şagirdlərin qoşulması, vaxt nəzarəti, qiymətləndirmə, analitika, dillər və qiymət.",
+    "Resulio haqqında suallar və cavablar: sual tipləri, KSQ və BSQ, tələbələrin qoşulması, vaxt nəzarəti, qiymətləndirmə, analitika, dillər və qiymət.",
     "Questions and answers about Resulio: question types, KSQ and BSQ, how students join, exam timing, grading, analytics, languages and pricing.",
     "Вопросы и ответы о Resulio: типы вопросов, KSQ и BSQ, подключение учеников, контроль времени, проверка, аналитика, языки и цена.",
   ],
@@ -47,7 +47,7 @@ export const site = {
   ],
   // Entity definition, reused on the home page, About, landing pages, llms.txt and JSON-LD.
   "site.definition": [
-    "Resulio müəllimlər, təlimçilər, tədris mərkəzləri və məktəblər üçün onlayn imtahan və qiymətləndirmə platformasıdır. Müəllim imtahan yaradır, onu şagirdlərə link və ya QR kodla paylaşır və nəticələrdən hansı mövzuların təkrar izaha ehtiyac duyduğunu görür. İnterfeys Azərbaycan, rus və ingilis dillərindədir.",
+    "Resulio müəllimlər, təlimçilər, tədris mərkəzləri və məktəblər üçün onlayn imtahan və qiymətləndirmə platformasıdır. Müəllim imtahan yaradır, onu tələbələrə link və ya QR kodla paylaşır və nəticələrdən hansı mövzuların təkrar izaha ehtiyac duyduğunu görür. İnterfeys Azərbaycan, rus və ingilis dillərindədir.",
     "Resulio is an online exam and assessment platform for teachers, trainers, learning centres and schools. A teacher creates an exam, shares it with students by link or QR code, and sees from the results which topics need a second explanation. The interface is available in Azerbaijani, Russian and English.",
     "Resulio — онлайн-платформа для экзаменов и оценивания для учителей, тренеров, учебных центров и школ. Учитель создаёт экзамен, делится им с учениками по ссылке или QR-коду и по результатам видит, какие темы нужно объяснить ещё раз. Интерфейс доступен на азербайджанском, русском и английском языках.",
   ],
@@ -77,7 +77,7 @@ export const site = {
   "site.glance.what": ["Nədir?", "What is it?", "Что это?"],
   "site.glance.who": ["Kim üçündür?", "Who is it for?", "Для кого?"],
   "site.glance.whoValue": [
-    "Müəllimlər, təlimçilər, tədris mərkəzləri və məktəblər — və onların şagird və tələbələri.",
+    "Müəllimlər, təlimçilər, tədris mərkəzləri və məktəblər — və onların tələbələri.",
     "Teachers, trainers, learning centres and schools — and their students.",
     "Учителя, тренеры, учебные центры и школы — и их ученики.",
   ],
@@ -110,12 +110,12 @@ export const site = {
     "Школьные форматы: KSQ и BSQ (малое и большое суммативное оценивание в школах Азербайджана), а также обычные экзамены.",
   ],
   "site.feature.groups": [
-    "Qruplar: dəvət kodu, dəvət linki və ya e-poçt ilə dəvət; linklə qoşulan şagird dərhal qrupa əlavə olunur.",
+    "Qruplar: dəvət kodu, dəvət linki və ya e-poçt ilə dəvət; linklə qoşulan tələbə dərhal qrupa əlavə olunur.",
     "Groups: invite by code, link or email; students who join by link are added instantly.",
     "Группы: приглашение по коду, ссылке или эл. почте; вступившие по ссылке сразу попадают в группу.",
   ],
   "site.feature.sharing": [
-    "İmtahanı seçilmiş qrupa və ya fərdi şagirdlərə link, QR kod, WhatsApp və Telegram ilə göndərmək.",
+    "İmtahanı seçilmiş qrupa və ya fərdi tələbələrə link, QR kod, WhatsApp və Telegram ilə göndərmək.",
     "Send an exam to a chosen group or to individual students by link, QR code, WhatsApp or Telegram.",
     "Отправка экзамена группе или отдельным ученикам по ссылке, QR-коду, через WhatsApp или Telegram.",
   ],
@@ -130,12 +130,12 @@ export const site = {
     "В экзаменах закрытые вопросы проверяются автоматически; развёрнутые ответы (эссе) оценивает учитель.",
   ],
   "site.feature.aiGrading": [
-    "Tapşırıqlar üçün AI ilkin yoxlama: AI işi müəllimin cavab açarı ilə müqayisə edir, bal və rəy təklif edir; aydın hallarda qiyməti avtomatik verir, şübhəli işləri müəllimə saxlayır. Cavab açarı yoxdursa, AI onu qaralama kimi hazırlayır — şagird açarı görmür.",
+    "Tapşırıqlar üçün AI ilkin yoxlama: AI işi müəllimin cavab açarı ilə müqayisə edir, bal və rəy təklif edir; aydın hallarda qiyməti avtomatik verir, şübhəli işləri müəllimə saxlayır. Cavab açarı yoxdursa, AI onu qaralama kimi hazırlayır — tələbə açarı görmür.",
     "AI pre-grading for assignments: the AI compares the work with the teacher's answer key and suggests a score and feedback; clear cases can be graded automatically, doubtful ones wait for the teacher. If there is no answer key, the AI drafts one — students never see it.",
     "AI-предпроверка заданий: AI сравнивает работу с ключом ответов учителя и предлагает балл и отзыв; очевидные случаи оцениваются автоматически, сомнительные ждут учителя. Если ключа нет, AI готовит его черновик — ученики его не видят.",
   ],
   "site.feature.notifications": [
-    "Bildirişlər: qiymət veriləndə və ya dəyişəndə şagird platformada, e-poçtla və push bildirişlə xəbər alır.",
+    "Bildirişlər: qiymət veriləndə və ya dəyişəndə tələbə platformada, e-poçtla və push bildirişlə xəbər alır.",
     "Notifications: when a grade is released or changed, the student is notified in the app, by email and by push notification.",
     "Уведомления: когда оценка выставлена или изменена, ученик получает уведомление в приложении, по эл. почте и push-уведомлением.",
   ],
@@ -170,13 +170,13 @@ export const site = {
   "site.faq.all": ["Bütün suallar →", "All questions →", "Все вопросы →"],
   "site.faq.q.what": ["Resulio nədir?", "What is Resulio?", "Что такое Resulio?"],
   "site.faq.a.what": [
-    "Resulio onlayn imtahan və qiymətləndirmə platformasıdır. Müəllim imtahan yaradır, onu şagirdlərə link və ya QR kodla paylaşır və nəticələrdən hansı sualların çətin olduğunu və hansı mövzuların təkrar izaha ehtiyac duyduğunu görür.",
+    "Resulio onlayn imtahan və qiymətləndirmə platformasıdır. Müəllim imtahan yaradır, onu tələbələrə link və ya QR kodla paylaşır və nəticələrdən hansı sualların çətin olduğunu və hansı mövzuların təkrar izaha ehtiyac duyduğunu görür.",
     "Resulio is an online exam and assessment platform. A teacher creates an exam, shares it with students by link or QR code, and sees from the results which questions were hard and which topics need a second explanation.",
     "Resulio — онлайн-платформа для экзаменов и оценивания. Учитель создаёт экзамен, делится им с учениками по ссылке или QR-коду и по результатам видит, какие вопросы оказались сложными и какие темы нужно объяснить ещё раз.",
   ],
   "site.faq.q.who": ["Resulio kimlər üçündür?", "Who is Resulio for?", "Для кого Resulio?"],
   "site.faq.a.who": [
-    "Müəllimlər, təlimçilər, tədris mərkəzləri və məktəblər üçün — həm məktəb dərsləri, həm də abituriyent, buraxılış və beynəlxalq imtahanlara (IELTS, TOEFL, SAT və s.) hazırlıq, dil, IT və peşə kursları üçün. Şagird və tələbələr müəllimin dəvəti ilə qoşulur. Bir hesabla həm öyrənmək, həm də tədris etmək olar.",
+    "Müəllimlər, təlimçilər, tədris mərkəzləri və məktəblər üçün — həm məktəb dərsləri, həm də abituriyent, buraxılış və beynəlxalq imtahanlara (IELTS, TOEFL, SAT və s.) hazırlıq, dil, IT və peşə kursları üçün. Tələbə və tələbələr müəllimin dəvəti ilə qoşulur. Bir hesabla həm öyrənmək, həm də tədris etmək olar.",
     "Teachers, trainers, learning centres and schools — for school lessons as well as university entrance, school-leaving and international exam prep (IELTS, TOEFL, SAT and others), language, IT and professional courses. Students join by their teacher's invitation. One account can be used both to learn and to teach.",
     "Учителям, тренерам, учебным центрам и школам — для школьных уроков, подготовки к вступительным, выпускным и международным экзаменам (IELTS, TOEFL, SAT и др.), языковых, IT- и профессиональных курсов. Ученики присоединяются по приглашению учителя. Один аккаунт подходит и для учёбы, и для преподавания.",
   ],
@@ -192,19 +192,19 @@ export const site = {
   ],
   "site.faq.q.questionTypes": ["Resulio-da hansı sual tipləri var?", "Which question types does Resulio support?", "Какие типы вопросов есть в Resulio?"],
   "site.faq.a.questionTypes": [
-    "9 sual tipi var: tək seçim, çox seçim, doğru / yanlış, qısa cavab, açıq cavab (esse), uyğunlaşdırma, sıralama, boşluq doldurma və rəqəmli cavab. İmtahanı paylaşmazdan əvvəl onu şagirdin görəcəyi formada yoxlamaq olar.",
+    "9 sual tipi var: tək seçim, çox seçim, doğru / yanlış, qısa cavab, açıq cavab (esse), uyğunlaşdırma, sıralama, boşluq doldurma və rəqəmli cavab. İmtahanı paylaşmazdan əvvəl onu tələbənin görəcəyi formada yoxlamaq olar.",
     "There are 9 question types: single choice, multiple choice, true / false, short answer, open answer (essay), matching, ordering, fill in the blanks and numeric answer. You can preview the exam exactly as a student will see it before sharing it.",
     "Есть 9 типов вопросов: один ответ, несколько ответов, верно / неверно, краткий ответ, развёрнутый ответ (эссе), сопоставление, упорядочивание, заполнение пропусков и числовой ответ. Перед отправкой экзамен можно посмотреть так, как его увидит ученик.",
   ],
-  "site.faq.q.join": ["Şagirdlər imtahana necə qoşulur?", "How do students join an exam?", "Как ученики попадают на экзамен?"],
+  "site.faq.q.join": ["Tələbələr imtahana necə qoşulur?", "How do students join an exam?", "Как ученики попадают на экзамен?"],
   "site.faq.a.join": [
-    "Müəllim şagirdləri qrupa dəvət kodu, dəvət linki, QR kod və ya e-poçt ilə dəvət edir. İmtahan seçilmiş qrupa və ya fərdi şagirdlərə təyin olunur və link, QR kod, WhatsApp və ya Telegram ilə paylaşılır.",
+    "Müəllim tələbələri qrupa dəvət kodu, dəvət linki, QR kod və ya e-poçt ilə dəvət edir. İmtahan seçilmiş qrupa və ya fərdi tələbələrə təyin olunur və link, QR kod, WhatsApp və ya Telegram ilə paylaşılır.",
     "The teacher invites students to a group by invite code, invite link, QR code or email. The exam is assigned to a chosen group or to individual students and shared by link, QR code, WhatsApp or Telegram.",
     "Учитель приглашает учеников в группу по коду, ссылке, QR-коду или эл. почте. Экзамен назначается выбранной группе или отдельным ученикам и отправляется по ссылке, QR-коду, через WhatsApp или Telegram.",
   ],
   "site.faq.q.timing": ["İmtahan vaxtı necə idarə olunur?", "How is exam time controlled?", "Как контролируется время экзамена?"],
   "site.faq.a.timing": [
-    "Vaxt şagirdin cihazında deyil, server tərəfində izlənir. Cavablar avtomatik yadda saxlanılır və vaxt bitəndə imtahan avtomatik təhvil verilir.",
+    "Vaxt tələbənin cihazında deyil, server tərəfində izlənir. Cavablar avtomatik yadda saxlanılır və vaxt bitəndə imtahan avtomatik təhvil verilir.",
     "Time is tracked on the server, not on the student's device. Answers are saved automatically, and the exam is submitted on its own when time runs out.",
     "Время отслеживается на сервере, а не на устройстве ученика. Ответы сохраняются автоматически, а по истечении времени экзамен сдаётся сам.",
   ],
@@ -216,13 +216,13 @@ export const site = {
   ],
   "site.faq.q.aiGrading": ["AI tapşırıqları necə yoxlayır?", "How does AI check assignments?", "Как AI проверяет задания?"],
   "site.faq.a.aiGrading": [
-    "AI şagirdin işini müəllimin cavab açarı və tapşırığın şərti ilə müqayisə edir, bal (0–100) və rəy təklif edir. Aydın hallarda qiymət avtomatik verilir və şagird bildiriş alır; şübhəli işlər müəllimin yoxlamasına qalır. Müəllim istənilən qiyməti dəyişə bilər. Cavab açarı yoxdursa, AI onu qaralama kimi hazırlayır və şagird bu açarı görmür.",
+    "AI tələbənin işini müəllimin cavab açarı və tapşırığın şərti ilə müqayisə edir, bal (0–100) və rəy təklif edir. Aydın hallarda qiymət avtomatik verilir və tələbə bildiriş alır; şübhəli işlər müəllimin yoxlamasına qalır. Müəllim istənilən qiyməti dəyişə bilər. Cavab açarı yoxdursa, AI onu qaralama kimi hazırlayır və tələbə bu açarı görmür.",
     "The AI compares the student's work with the teacher's answer key and the task instructions and suggests a score (0–100) and feedback. Clear cases are graded automatically and the student is notified; doubtful ones wait for the teacher's review. The teacher can change any grade. If there is no answer key, the AI drafts one, and students never see it.",
     "AI сравнивает работу ученика с ключом ответов учителя и условием задания и предлагает балл (0–100) и отзыв. Очевидные случаи оцениваются автоматически, и ученик получает уведомление; сомнительные ждут проверки учителя. Учитель может изменить любую оценку. Если ключа нет, AI готовит его черновик, и ученики его не видят.",
   ],
   "site.faq.q.tasks": ["Tapşırıq və materialları necə paylaşmaq olar?", "How do I share assignments and materials?", "Как делиться заданиями и материалами?"],
   "site.faq.a.tasks": [
-    "Tapşırığı və ya materialı qrupa təyin edin və ya paylaşım linki göndərin. Müəllim hər şagird üzrə kimin açdığını, faylları yüklədiyini və təhvil verdiyini görür.",
+    "Tapşırığı və ya materialı qrupa təyin edin və ya paylaşım linki göndərin. Müəllim hər tələbə üzrə kimin açdığını, faylları yüklədiyini və təhvil verdiyini görür.",
     "Assign a task or material to a group or send a share link. For every student, the teacher sees who opened it, downloaded the files and submitted.",
     "Назначьте задание или материал группе или отправьте ссылку. По каждому ученику учитель видит, кто открыл, скачал файлы и сдал работу.",
   ],
@@ -274,7 +274,7 @@ export const site = {
   "site.about.whatTitle": ["Resulio nə edir", "What Resulio does", "Что делает Resulio"],
   "site.about.whoTitle": ["Kim üçündür", "Who it is for", "Для кого"],
   "site.about.whoBody": [
-    "Resulio-da tədris məkanını müəllim, təlimçi, tədris mərkəzi və ya məktəb yarada bilər. Şagird və tələbələr müəllimin dəvəti ilə qrupa qoşulur. Bir hesabla həm öyrənmək, həm də tədris etmək olar.",
+    "Resulio-da tədris məkanını müəllim, təlimçi, tədris mərkəzi və ya məktəb yarada bilər. Tələbə və tələbələr müəllimin dəvəti ilə qrupa qoşulur. Bir hesabla həm öyrənmək, həm də tədris etmək olar.",
     "A teaching space in Resulio can be created by a teacher, a trainer, a learning centre or a school. Students join a group by their teacher's invitation. One account can be used both to learn and to teach.",
     "Пространство преподавания в Resulio может создать учитель, тренер, учебный центр или школа. Ученики вступают в группу по приглашению учителя. Один аккаунт подходит и для учёбы, и для преподавания.",
   ],
@@ -301,7 +301,7 @@ export const site = {
     "Resulio — платформа онлайн-экзаменов и оценивания для Азербайджана",
   ],
   "site.lp.az.lead": [
-    "Resulio Azərbaycan dilində işləyən və məktəb formatlarını (KSQ, BSQ) dəstəkləyən onlayn imtahan və qiymətləndirmə platformasıdır. Müəllimlər, tədris mərkəzləri və məktəblər imtahan yaradır, şagirdlərə link və ya QR kodla paylaşır və nəticələri mövzu üzrə təhlil edir.",
+    "Resulio Azərbaycan dilində işləyən və məktəb formatlarını (KSQ, BSQ) dəstəkləyən onlayn imtahan və qiymətləndirmə platformasıdır. Müəllimlər, tədris mərkəzləri və məktəblər imtahan yaradır, tələbələrə link və ya QR kodla paylaşır və nəticələri mövzu üzrə təhlil edir.",
     "Resulio is an online exam and assessment platform that works in Azerbaijani and supports the KSQ and BSQ school formats. Teachers, learning centres and schools create exams, share them with students by link or QR code and analyse the results by topic.",
     "Resulio — платформа онлайн-экзаменов и оценивания, которая работает на азербайджанском языке и поддерживает школьные форматы KSQ и BSQ. Учителя, учебные центры и школы создают экзамены, делятся ими по ссылке или QR-коду и анализируют результаты по темам.",
   ],
@@ -333,17 +333,17 @@ export const site = {
   ],
   "site.lp.az.stepsTitle": ["Qiymətləndirmə necə işləyir", "How assessment works in Resulio", "Как проходит оценивание в Resulio"],
   "site.lp.az.step1": [
-    "Tədris məkanı və qrup yaradın, şagirdləri dəvət kodu, link və ya e-poçt ilə dəvət edin.",
+    "Tədris məkanı və qrup yaradın, tələbələri dəvət kodu, link və ya e-poçt ilə dəvət edin.",
     "Create a teaching space and a group, then invite students by code, link or email.",
     "Создайте пространство и группу, пригласите учеников по коду, ссылке или эл. почте.",
   ],
   "site.lp.az.step2": [
-    "İmtahanı hazırlayın və şagirdin görəcəyi formada yoxlayın.",
+    "İmtahanı hazırlayın və tələbənin görəcəyi formada yoxlayın.",
     "Prepare the exam and preview it exactly as a student will see it.",
     "Подготовьте экзамен и посмотрите его глазами ученика.",
   ],
   "site.lp.az.step3": [
-    "İmtahanı qrupa və ya fərdi şagirdlərə link və ya QR kodla göndərin.",
+    "İmtahanı qrupa və ya fərdi tələbələrə link və ya QR kodla göndərin.",
     "Send the exam to a group or to individual students by link or QR code.",
     "Отправьте экзамен группе или отдельным ученикам по ссылке или QR-коду.",
   ],
@@ -375,7 +375,7 @@ export const site = {
   ],
   "site.lp.teachers.accountTitle": ["Bir hesab — öyrənmək, tədris etmək və ya hər ikisi", "One account — to learn, to teach, or both", "Один аккаунт — учиться, преподавать или и то и другое"],
   "site.lp.teachers.accountBody": [
-    "Eyni hesabla həm öz tədris məkanınızı idarə edə, həm də başqa müəllimin qrupunda şagird ola bilərsiniz — hesab dəyişmədən.",
+    "Eyni hesabla həm öz tədris məkanınızı idarə edə, həm də başqa müəllimin qrupunda tələbə ola bilərsiniz — hesab dəyişmədən.",
     "With the same account you can run your own teaching space and be a student in another teacher's group — without switching accounts.",
     "С одним аккаунтом можно вести своё пространство преподавания и быть учеником в группе другого учителя — без переключения аккаунтов.",
   ],

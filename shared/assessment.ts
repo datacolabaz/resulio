@@ -1,6 +1,9 @@
 import { z } from "zod";
 import { timestampDate } from "./timestamp";
 
+/** An exam average below this puts a student on the teacher's support list. */
+export const SUPPORT_SCORE_THRESHOLD = 60;
+
 export const ASSESSMENT_TYPES = ["EXAM", "KSQ", "BSQ"] as const;
 export type AssessmentType = (typeof ASSESSMENT_TYPES)[number];
 

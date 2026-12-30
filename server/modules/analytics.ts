@@ -12,6 +12,7 @@ import {
   users,
   versionQuestions,
 } from "../../drizzle/schema";
+import { SUPPORT_SCORE_THRESHOLD } from "../../shared/assessment";
 import { requireDb, type DbOrTx } from "../db";
 import { assignedStudentIds, getTargets, ownedAssessment, summary } from "./assessments";
 import { AppError } from "./errors";
@@ -39,6 +40,22 @@ async function resultsOfAssessments(assessmentIds: string[]) {
     .from(results)
     .innerJoin(users, eq(users.id, results.studentId))
     .where(inArray(results.assessmentId, assessmentIds));
+}
+
+type ResultRow = Awaited<ReturnType<typeof resultsOfAssessments>>[number];
+
+/**
+ * The one rule behind every teacher-facing average: each student counts once per exam, with their
+ * best attempt, and all those results weigh the same. The home page, Analytics and the group page
+ * use it, so the same results never show two different averages.
+ */
+export function bestPerStudentAndExam<T extends { r: { assessmentId: string; studentId: number; percentage: number; durationSeconds: number } }>(rows: readonly T[]): T[] {
+  const byExam = new Map<string, T[]>();
+  for (const x of rows) byExam.set(x.r.assessmentId, [...(byExam.get(x.r.assessmentId) ?? []), x]);
+  return [...byExam.values()].flatMap((list) => {
+    const best = new Set(bestPerStudent(list.map((x) => x.r)));
+    return list.filter((x) => best.has(x.r));
+  });
 }
 
 async function itemsOfResults(resultIds: string[]): Promise<(ItemRow & { resultId: string })[]> {
@@ -176,8 +193,9 @@ export async function groupAnalytics(scope: TeacherScope, groupId: string) {
     };
   });
 
+  const bestRows = bestPerStudentAndExam(rows);
   const perStudent = new Map<number, { studentId: number; studentName: string | null; scores: number[]; totalDuration: number }>();
-  for (const r of rows) {
+  for (const r of bestRows) {
     const cur = perStudent.get(r.r.studentId) ?? { studentId: r.r.studentId, studentName: r.studentName, scores: [], totalDuration: 0 };
     cur.scores.push(r.r.percentage);
     cur.totalDuration += r.r.durationSeconds;
@@ -206,7 +224,6 @@ export async function groupAnalytics(scope: TeacherScope, groupId: string) {
       ...questionStats(items.filter((i) => i.questionId === q.id), q.points),
     }))
     .filter((q) => q.attempts > 0);
-  const allScores = byAssessment.filter((a) => a.completedCount > 0);
   const topics = topicStats(items);
 
   // Tasks ("tapşırıq") have no score or topic to analyze — just a completion level, which is what
@@ -245,7 +262,7 @@ export async function groupAnalytics(scope: TeacherScope, groupId: string) {
     studentCount: memberIds.length,
     // null (not 0) when the group has no completed exam yet -- same convention taskProgress's own
     // averageScore already uses, so callers can tell "no results" from "a real 0% average" apart.
-    averageScore: allScores.length ? round1(allScores.reduce((s, a) => s + a.averageScore, 0) / allScores.length) : null,
+    averageScore: bestRows.length ? summarizeScores(bestRows.map((x) => x.r.percentage)).average : null,
     history: byAssessment,
     ranking: studentRanking,
     weakQuestions: questionRows
@@ -443,7 +460,7 @@ export async function studentsAnalytics(scope: TeacherScope) {
   const list = await db.select({ id: assessments.id }).from(assessments).where(eq(assessments.providerWorkspaceId, scope.workspaceId));
   const rows = await resultsOfAssessments(list.map((a) => a.id));
   const per = new Map<number, { studentId: number; studentName: string | null; scores: number[]; durationSeconds: number; last: Date }>();
-  for (const x of rows) {
+  for (const x of bestPerStudentAndExam(rows)) {
     const cur = per.get(x.r.studentId) ?? { studentId: x.r.studentId, studentName: x.studentName, scores: [], durationSeconds: 0, last: x.r.completedAt };
     cur.scores.push(x.r.percentage);
     cur.durationSeconds += x.r.durationSeconds;
@@ -581,20 +598,41 @@ export async function taskSubmissionStats(scope: TeacherScope, taskId: string) {
   };
 }
 
-export async function teacherOverview(scope: TeacherScope) {
-  const db = requireDb();
-  const list = await db.select().from(assessments).where(eq(assessments.providerWorkspaceId, scope.workspaceId));
-  const rows = await resultsOfAssessments(list.map((a) => a.id));
-  const s = summarizeScores(rows.map((r) => r.r.percentage));
-  const items = await itemsOfResults(rows.map((r) => r.r.id));
+function overviewOf(rows: ResultRow[], items: ItemRow[]) {
+  const s = summarizeScores(bestPerStudentAndExam(rows).map((x) => x.r.percentage));
   return {
     averageScore: s.average,
     medianScore: s.median,
     highestScore: s.highest,
     lowestScore: s.lowest,
-    resultCount: s.count,
+    resultCount: rows.length,
     weakTopics: topicStats(items).filter((t) => t.classification === "WEAK").slice(0, 5),
   };
+}
+
+export async function teacherOverview(scope: TeacherScope) {
+  const list = await requireDb().select({ id: assessments.id }).from(assessments).where(eq(assessments.providerWorkspaceId, scope.workspaceId));
+  const rows = await resultsOfAssessments(list.map((a) => a.id));
+  return overviewOf(rows, await itemsOfResults(rows.map((r) => r.r.id)));
+}
+
+/** Students whose average (best attempt per exam) is below the support threshold, lowest first. */
+function lowAverages(rows: ResultRow[]) {
+  const perStudent = new Map<number, { id: number; name: string | null; scores: number[] }>();
+  for (const x of bestPerStudentAndExam(rows)) {
+    const cur = perStudent.get(x.r.studentId) ?? { id: x.r.studentId, name: x.studentName, scores: [] };
+    cur.scores.push(x.r.percentage);
+    perStudent.set(x.r.studentId, cur);
+  }
+  return [...perStudent.values()]
+    .map((s) => ({ id: s.id, name: s.name, averageScore: round1(s.scores.reduce((a, b) => a + b, 0) / s.scores.length) }))
+    .filter((s) => s.averageScore < SUPPORT_SCORE_THRESHOLD)
+    .sort((a, b) => a.averageScore - b.averageScore);
+}
+
+export async function lowAverageStudents(scope: TeacherScope) {
+  const list = await requireDb().select({ id: assessments.id }).from(assessments).where(eq(assessments.providerWorkspaceId, scope.workspaceId));
+  return lowAverages(await resultsOfAssessments(list.map((a) => a.id)));
 }
 
 export async function teacherDashboard(scope: TeacherScope) {
@@ -614,24 +652,16 @@ export async function teacherDashboard(scope: TeacherScope) {
       completedAt: x.r.completedAt,
       assessmentTitle: list.find((a) => a.id === x.r.assessmentId)?.settings.title ?? "",
     }));
-  const perStudent = new Map<number, { id: number; name: string | null; scores: number[] }>();
-  for (const x of rows) {
-    const cur = perStudent.get(x.r.studentId) ?? { id: x.r.studentId, name: x.studentName, scores: [] };
-    cur.scores.push(x.r.percentage);
-    perStudent.set(x.r.studentId, cur);
-  }
-  const weakStudents = [...perStudent.values()]
-    .map((s) => ({ id: s.id, name: s.name, averageScore: round1(s.scores.reduce((a, b) => a + b, 0) / s.scores.length) }))
-    .filter((s) => s.averageScore < 60)
-    .sort((a, b) => a.averageScore - b.averageScore)
-    .slice(0, 6);
-  const overview = await teacherOverview(scope);
+  const overview = overviewOf(rows, await itemsOfResults(rows.map((r) => r.r.id)));
   return {
     upcoming: summaries.filter((s) => s.liveStatus === "SCHEDULED" || s.liveStatus === "ACTIVE").slice(0, 6),
     drafts: summaries.filter((s) => s.liveStatus === "DRAFT").length,
+    /** Every exam of the workspace, finished and draft ones included. */
+    examCount: list.length,
     recentResults: recent,
-    weakStudents,
+    weakStudents: lowAverages(rows).slice(0, 6),
     weakTopics: overview.weakTopics,
     averageScore: overview.averageScore,
+    resultCount: overview.resultCount,
   };
 }

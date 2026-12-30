@@ -40,14 +40,20 @@ export const lessons = {
   "lessons.form.recipients": ["Kimlər üçün", "Who it's for", "Для кого"],
   "lessons.form.groupWhole": ["bütün qrup", "whole group", "вся группа"],
   "lessons.form.groupPartial": ["qismən", "partially", "частично"],
+  "lessons.form.pickFirst": [
+    "Əvvəlcə qrup seçin. Dərs qrupdakı bütün tələbələrə görünəcək.",
+    "Choose a group first. All of its students will see the lesson.",
+    "Сначала выберите группу. Урок увидят все её студенты.",
+  ],
+  "lessons.form.nobody": ["hələ heç kim seçilməyib.", "nobody yet.", "пока никто не выбран."],
   "lessons.form.recipientsRequired": ["Ən azı bir qrup və ya tələbə seçin", "Pick at least one group or student", "Выберите хотя бы одну группу или ученика"],
   "lessons.form.created": ["Dərs yaradıldı", "Lesson created", "Урок создан"],
   "lessons.form.editTitle": ["Dərsi redaktə et", "Edit lesson", "Редактировать урок"],
   "lessons.form.updated": ["Dərs yeniləndi", "Lesson updated", "Урок обновлён"],
 
   "lessons.status.SCHEDULED": ["Planlaşdırılıb", "Scheduled", "Запланирован"],
-  "lessons.status.LIVE": ["Canlı", "Live", "Идёт сейчас"],
-  "lessons.status.ENDED": ["Keçib", "Ended", "Завершён"],
+  "lessons.status.LIVE": ["Hazırda gedir", "Live", "Идёт сейчас"],
+  "lessons.status.ENDED": ["Keçirilib", "Ended", "Завершён"],
   "lessons.status.CANCELLED": ["Ləğv edilib", "Cancelled", "Отменён"],
 
   "lessons.list.title": ["Onlayn dərslər", "Online lessons", "Онлайн-уроки"],

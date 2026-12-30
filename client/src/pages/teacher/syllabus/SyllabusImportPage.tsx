@@ -1,6 +1,8 @@
+import { confirmThen } from "@/components/ConfirmDialog";
 import { ErrorNote, Loading, Panel, Pill } from "@/components/AppShell";
 import { ModuleDetailsBlocks } from "@/components/syllabus/ModuleDetailsBlocks";
 import { DurationFields, durationText, parseCount } from "@/components/syllabus/Timing";
+import { PageError } from "@/components/PageError";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -405,7 +407,7 @@ function JobState({ job }: { job: Job }) {
               <RotateCcw className="mr-1 h-4 w-4" aria-hidden />
               {t("simport.retry")}
             </Button>
-            <Button variant="ghost" className="text-destructive" disabled={remove.isPending} onClick={() => confirm(t("simport.removeConfirm")) && remove.mutate({ id: job.id })}>
+            <Button variant="ghost" className="text-destructive" disabled={remove.isPending} onClick={() => confirmThen(t("simport.removeConfirm"), () => remove.mutate({ id: job.id }))}>
               <Trash2 className="mr-1 h-4 w-4" aria-hidden />
               {t("common.delete")}
             </Button>
@@ -486,7 +488,7 @@ export default function SyllabusImportPage() {
           <ArrowLeft className="h-4 w-4" aria-hidden />
           {t("nav.syllabus")}
         </Link>
-        {job.isLoading ? <Loading /> : job.error ? <ErrorNote error={job.error} /> : body}
+        {job.isLoading ? <Loading /> : job.error ? <PageError error={job.error} backHref="/teacher/syllabus" onRetry={() => void job.refetch()} /> : body}
       </div>
     </SyllabusShell>
   );

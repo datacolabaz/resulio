@@ -1,4 +1,4 @@
-import { and, desc, eq, inArray, lte } from "drizzle-orm";
+import { and, count, desc, eq, inArray, lte } from "drizzle-orm";
 import { nanoid } from "nanoid";
 import { notificationDedupe, notificationDeliveries, notifications } from "../../drizzle/schema";
 import { requireDb } from "../db";
@@ -76,6 +76,18 @@ export async function listFor(userId: number) {
     const deliveryId = deliveryIdOf(r.id);
     return { ...r, path: deliveryId === null ? null : (paths.get(deliveryId) ?? null) };
   });
+}
+
+export async function unreadCount(userId: number): Promise<number> {
+  const [row] = await requireDb()
+    .select({ n: count() })
+    .from(notifications)
+    .where(and(eq(notifications.userId, userId), eq(notifications.isRead, false)));
+  return row?.n ?? 0;
+}
+
+export async function markAllRead(userId: number) {
+  await requireDb().update(notifications).set({ isRead: true }).where(and(eq(notifications.userId, userId), eq(notifications.isRead, false)));
 }
 
 export async function markRead(userId: number, id: string) {

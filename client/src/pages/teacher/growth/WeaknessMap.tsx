@@ -58,7 +58,7 @@ function GroupWeakness({ groupId, onStudent }: { groupId: string; onStudent: (id
       </Panel>
       <Panel title={t("growth.weak.grid")}>
         <p className="mb-3 text-xs text-muted-foreground">{t("growth.weak.legend")}</p>
-        <div className="overflow-x-auto">
+        <div className="relative overflow-x-auto">
           <table className="min-w-full border-separate border-spacing-1 text-sm">
             <thead>
               <tr>

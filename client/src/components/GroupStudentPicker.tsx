@@ -233,7 +233,7 @@ function Chip({ label, removeLabel, onRemove }: { label: string; removeLabel: st
 }
 
 /** "Paylaşım: …" line under the compact picker. */
-export function ShareSummaryLine({ groups, students, value, keptCount = 0 }: { groups: readonly PickerGroup[]; students: readonly PickerStudent[]; value: Selection; keptCount?: number }) {
+export function ShareSummaryLine({ groups, students, value, keptCount = 0, nobody }: { groups: readonly PickerGroup[]; students: readonly PickerStudent[]; value: Selection; keptCount?: number; nobody?: string }) {
   const s = shareSummary(planSelection(value, students), groups);
   const individual = s.students + keptCount;
   let text: string;
@@ -242,7 +242,7 @@ export function ShareSummaryLine({ groups, students, value, keptCount = 0 }: { g
     text = t(key, { groups: s.groupNames.join(", "), count: s.groupStudents });
     if (individual) text = `${text} ${t("picker.shareAndStudents", { count: individual })}`;
   } else {
-    text = individual ? t("picker.shareOnlyStudents", { count: individual }) : t("picker.shareNobody");
+    text = individual ? t("picker.shareOnlyStudents", { count: individual }) : (nobody ?? t("picker.shareNobody"));
   }
   return (
     <p className="rounded-lg bg-muted px-3 py-2 text-sm text-foreground-secondary" aria-live="polite" data-testid="share-summary">
@@ -269,7 +269,8 @@ export function CompactGroupStudentPicker({
   students: readonly PickerStudent[];
   value: Selection;
   onChange: (next: Selection) => void;
-  hints: { whole: string; partial: string };
+  /** `first` and `nobody` replace the material wording where something else is being assigned. */
+  hints: { whole: string; partial: string; first?: string; nobody?: string };
   keptCount?: number;
   /** The target only supports whole groups (e.g. a group-restricted task): members are listed
    *  read-only, no per-student picking and no individual-student search. Mirrors `GroupStudentPicker`'s
@@ -365,7 +366,7 @@ export function CompactGroupStudentPicker({
 
       <fieldset className="min-w-0">
         <legend className={legend}>{t("common.students")}</legend>
-        {!selectedGroups.length && !showSearch && <p className="text-sm text-muted-foreground">{t(groupsOnly ? "picker.pickGroup" : "picker.groupFirst")}</p>}
+        {!selectedGroups.length && !showSearch && <p className="text-sm text-muted-foreground">{groupsOnly ? t("picker.pickGroup") : (hints.first ?? t("picker.groupFirst"))}</p>}
 
         {groupsOnly ? (
           selectedGroups.length > 0 && (
@@ -471,7 +472,7 @@ export function CompactGroupStudentPicker({
         )}
       </fieldset>
       {keptCount > 0 && !groupsOnly && <p className="text-xs text-muted-foreground">{t("picker.kept", { count: keptCount })}</p>}
-      <ShareSummaryLine groups={groups} students={students} value={value} keptCount={keptCount} />
+      <ShareSummaryLine groups={groups} students={students} value={value} keptCount={keptCount} nobody={hints.nobody} />
     </div>
   );
 }

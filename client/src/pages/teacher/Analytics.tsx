@@ -41,13 +41,13 @@ function OverviewTab() {
   if (!o.data) return <Loading />;
   return (
     <div className="space-y-5">
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label={t("analytics.resultCount")} value={o.data.resultCount} />
         <StatCard label={t("common.average")} value={`${o.data.averageScore}%`} />
         <StatCard label={t("common.median")} value={`${o.data.medianScore}%`} />
         <StatCard label={t("assessment.stat.highLow")} value={`${o.data.highestScore}% / ${o.data.lowestScore}%`} />
       </div>
-      <Panel title={t("home.weakTopics")}><TopicBars rows={o.data.weakTopics} empty={t("analytics.noWeakTopics")} /></Panel>
+      <Panel title={t("home.weakTopics")}><TopicBars rows={o.data.weakTopics} empty={t(o.data.resultCount ? "analytics.noWeakTopics" : "home.notEnoughData")} /></Panel>
     </div>
   );
 }
@@ -193,7 +193,7 @@ function TaskScoreAnalytics({ id }: { id: string }) {
   const s = stats.data;
   return (
     <div className="space-y-5">
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label={t("analytics.submissionRate")} value={`${s.submissionRate}%`} hint={`${s.submittedCount}/${s.assignedCount}`} />
         <StatCard label={t("analytics.col.graded")} value={s.gradedCount} />
         <StatCard label={t("assessment.stat.avgMedian")} value={`${s.averageScore}% / ${s.medianScore}%`} />
@@ -249,7 +249,7 @@ function TasksTab() {
   if (!tasks.length) return <Panel><p className="text-sm text-muted-foreground">{t("analytics.noTasks")}</p></Panel>;
   return (
     <div className="space-y-5">
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label={t("analytics.taskCount")} value={summary.taskCount} />
         <StatCard label={t("analytics.submissionRate")} value={`${summary.submissionRate}%`} />
         <StatCard label={t("analytics.onTimeRate")} value={`${summary.onTimeRate}%`} />

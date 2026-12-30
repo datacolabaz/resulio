@@ -70,7 +70,7 @@ export const app = {
   "landing.hero.ctaPrimary": ["Pulsuz başla", "Start for free", "Начать бесплатно"],
   "landing.hero.ctaSecondary": ["Nümunə panelə bax", "See the sample dashboard", "Посмотреть демо-панель"],
   "landing.hero.previewSummary": [
-    "Nümunə Resulio müəllim paneli: 9A Riyaziyyat qrupu üçün Cəbr — Tənliklər imtahanı, 26 şagirddən 24-ü tamamlayıb, median nəticə 72%, ən çox səhv edilən sual 7-dir, mövzu kvadrat tənliklərdir.",
+    "Nümunə Resulio müəllim paneli: 9A Riyaziyyat qrupu üçün Cəbr — Tənliklər imtahanı, 26 tələbədən 24-ü tamamlayıb, median nəticə 72%, ən çox səhv edilən sual 7-dir, mövzu kvadrat tənliklərdir.",
     "Sample Resulio teacher dashboard: the Algebra — Equations exam for Grade 9A · Math, 24 of 26 students completed, median score 72%, the most-missed question is question 7, topic quadratic equations.",
     "Демо-панель преподавателя Resulio: экзамен «Алгебра — Уравнения» для группы 9-А · Математика, 24 из 26 учеников завершили, медиана 72%, самый сложный вопрос — 7, тема «квадратные уравнения».",
   ],
@@ -84,7 +84,7 @@ export const app = {
   "landing.preview.groupName": ["9A Riyaziyyat", "Grade 9A · Math", "9-А · Математика"],
   "landing.preview.examTitle": ["Cəbr — Tənliklər", "Algebra — Equations", "Алгебра — Уравнения"],
   "landing.preview.studentsCompleted": [
-    "{completed} / {total} şagird tamamladı",
+    "{completed} / {total} tələbə tamamladı",
     "{completed} / {total} students completed",
     "{completed} / {total} учеников завершили",
   ],
@@ -123,7 +123,7 @@ export const app = {
     "Демо-конструктор экзамена: экзамен «Алгебра — Уравнения», 12 вопросов, 24 балла, выбор из 9 типов вопросов.",
   ],
   "landing.preview.sessionSummary": [
-    "Nümunə şagird imtahan ekranı: 12 sualdan 9-u cavablandırılıb, 7-ci sualdadır, qalan vaxt 18:42, cavablar avtomatik saxlanılıb.",
+    "Nümunə tələbə imtahan ekranı: 12 sualdan 9-u cavablandırılıb, 7-ci sualdadır, qalan vaxt 18:42, cavablar avtomatik saxlanılıb.",
     "Sample student exam screen: 9 of 12 questions answered, on question 7, 18:42 left, answers saved automatically.",
     "Демо-экран сдачи экзамена: отвечено 9 из 12 вопросов, вопрос 7, осталось 18:42, ответы сохранены автоматически.",
   ],
@@ -136,7 +136,7 @@ export const app = {
   // Section 1 — exam builder
   "landing.section.builder.title": ["İmtahanı paylaşmazdan əvvəl tam yoxlayın.", "Check the exam fully before you share it.", "Полностью проверьте экзамен перед тем, как поделиться им."],
   "landing.section.builder.body": [
-    "Sualları hazırlayın, imtahanı şagirdin görəcəyi formada preview edin və son versiyanı paylaşın.",
+    "Sualları hazırlayın, imtahanı tələbənin görəcəyi formada önizləyin və son versiyanı paylaşın.",
     "Prepare your questions, preview the exam exactly as a student will see it, and share the final version.",
     "Подготовьте вопросы, посмотрите предпросмотр экзамена так, как его увидит студент, и поделитесь финальной версией.",
   ],
@@ -155,9 +155,9 @@ export const app = {
   ],
 
   // Section 3 — share by link/QR
-  "landing.section.share.title": ["Şagirdləri bir linklə imtahana qoşun.", "Bring students into the exam with one link.", "Подключите учеников к экзамену одной ссылкой."],
+  "landing.section.share.title": ["Tələbələri bir linklə imtahana qoşun.", "Bring students into the exam with one link.", "Подключите учеников к экзамену одной ссылкой."],
   "landing.section.share.body": [
-    "İmtahanı seçilmiş qrupa və ya fərdi şagirdlərə göndərin. Şagirdlər link və ya QR kodla rahat qoşulsun.",
+    "İmtahanı seçilmiş qrupa və ya fərdi tələbələrə göndərin. Tələbələr link və ya QR kodla rahat qoşulsun.",
     "Send the exam to a chosen group or to individual students. They join easily by link or QR code.",
     "Отправьте экзамен выбранной группе или отдельным ученикам. Присоединиться по ссылке или QR-коду легко.",
   ],
@@ -432,19 +432,19 @@ export const app = {
   "settings.event.AI_LIMIT_REACHED": ["AI yoxlama limiti doldu", "AI check limit reached", "Лимит проверок ИИ исчерпан"],
   "settings.event.AI_PROVIDER_ERROR": ["AI xidməti xətası (açar və ya kvota)", "AI service error (key or quota)", "Ошибка сервиса ИИ (ключ или квота)"],
   "settings.event.ANSWER_KEY_DRAFTED": ["AI cavab açarı layihəsi hazırladı", "AI drafted an answer key", "ИИ подготовил черновик ключа ответов"],
-  "settings.event.SYLLABUS_ACCESS_GRANTED": ["Mənə syllabus açıldı", "A syllabus was opened for me", "Мне открыт силлабус"],
-  "settings.event.SYLLABUS_UNLOCKED": ["Syllabus-da yeni dərs və ya modul açıldı", "A new lesson or module opened in a syllabus", "В силлабусе открылся новый урок или модуль"],
+  "settings.event.SYLLABUS_ACCESS_GRANTED": ["Mənə sillabus açıldı", "A syllabus was opened for me", "Мне открыт силлабус"],
+  "settings.event.SYLLABUS_UNLOCKED": ["Sillabusda yeni dərs və ya modul açıldı", "A new lesson or module opened in a syllabus", "В силлабусе открылся новый урок или модуль"],
   "settings.event.GROUP_MEMBER_JOINED": [
     "Tələbə dəvət linki ilə qrupa qoşuldu və ya qoşulma sorğusu göndərdi",
     "A student joined a group via invite link or asked to join",
     "Студент вступил в группу по ссылке-приглашению или подал заявку",
   ],
   "settings.event.GROUP_JOIN_DECIDED": ["Qrupa qoşulma sorğuma cavab verildi", "My request to join a group was answered", "На мою заявку в группу ответили"],
-  "settings.event.SYLLABUS_JOIN_REQUESTED": ["Tələbə kursa / syllabus-a qoşulmaq üçün müraciət etdi", "A student sent a course / syllabus request", "Студент подал заявку на курс / силлабус"],
+  "settings.event.SYLLABUS_JOIN_REQUESTED": ["Tələbə kursa / sillabusa qoşulmaq üçün müraciət etdi", "A student sent a course / syllabus request", "Студент подал заявку на курс / силлабус"],
   "settings.event.SYLLABUS_JOIN_DECIDED": ["Kurs müraciətimə cavab verildi", "My course request was answered", "На мою заявку на курс ответили"],
-  "settings.event.SYLLABUS_APPROVAL_NEEDED": ["Tələbə syllabus-da təsdiq gözləyir", "A student is waiting for approval in a syllabus", "Студент ждёт подтверждения в силлабусе"],
-  "settings.event.SYLLABUS_COMPLETED": ["Syllabus-u tamamladım", "I completed a syllabus", "Я завершил силлабус"],
-  "settings.event.SYLLABUS_AT_RISK_DIGEST": ["Gündəlik xülasə: risk altında olan tələbələr", "Daily digest: students at risk", "Ежедневная сводка: студенты в зоне риска"],
+  "settings.event.SYLLABUS_APPROVAL_NEEDED": ["Tələbə sillabusda təsdiq gözləyir", "A student is waiting for approval in a syllabus", "Студент ждёт подтверждения в силлабусе"],
+  "settings.event.SYLLABUS_COMPLETED": ["Sillabusu tamamladım", "I completed a syllabus", "Я завершил силлабус"],
+  "settings.event.SYLLABUS_AT_RISK_DIGEST": ["Gündəlik xülasə: sillabusdan geri qalan tələbələr", "Daily digest: students behind in a syllabus", "Ежедневная сводка: студенты в зоне риска"],
   "settings.event.GROUP_WEAK_TOPIC_DIGEST": ["Gündəlik xülasə: qrupda zəif mövzular", "Daily digest: weak topics in a group", "Ежедневная сводка: слабые темы в группе"],
   "settings.event.TASK_ASSIGNED": ["Mənə yeni tapşırıq verildi", "A new task was assigned to me", "Мне выдано новое задание"],
   "settings.event.TASK_UPDATED": ["Tapşırığın son tarixi dəyişdi", "A task's deadline changed", "Изменён срок задания"],

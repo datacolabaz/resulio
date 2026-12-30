@@ -1,6 +1,7 @@
 import { ErrorNote, Loading, Panel, Pill } from "@/components/AppShell";
 import { CompletionRulesForm } from "@/components/syllabus/CompletionRulesForm";
 import { SortableList } from "@/components/syllabus/SortableList";
+import { PageError } from "@/components/PageError";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -128,10 +129,10 @@ function LessonBody({ id, lessonId }: { id: string; lessonId: string }) {
   const tree = trpc.teacher.syllabus.get.useQuery({ id });
   const [tab, setTab] = useState<SyllabusItemKind>("THEORY");
   if (tree.isLoading) return <Loading />;
-  if (tree.error || !tree.data) return <ErrorNote error={tree.error} />;
+  if (tree.error || !tree.data) return <PageError error={tree.error} backHref="/teacher/syllabus" onRetry={() => void tree.refetch()} />;
   const module = tree.data.modules.find((m) => m.lessons.some((l) => l.id === lessonId));
   const lesson = module?.lessons.find((l) => l.id === lessonId);
-  if (!module || !lesson) return <ErrorNote error={new Error("NOT_FOUND")} />;
+  if (!module || !lesson) return <PageError error={new Error("NOT_FOUND")} backHref={`/teacher/syllabus/${id}`} />;
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-2">

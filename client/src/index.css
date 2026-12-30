@@ -341,3 +341,10 @@
     animation: hero-float 6s ease-in-out infinite;
   }
 }
+
+/* The menu is dark in both themes, so its scrollbar must not follow the light page. */
+.sidebar-scroll {
+  color-scheme: dark;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sidebar-border) transparent;
+}

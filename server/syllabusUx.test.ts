@@ -333,7 +333,7 @@ describe("workflow steps", () => {
     expect(new Set(TEACHER_STEPS.map((s) => STEP_TAB[s])).size).toBeGreaterThanOrEqual(5);
     for (const s of ["done", "current", "todo", "skipped", "optional"]) expect(catalog).toHaveProperty(`ux.state.${s}`);
     expect(catalog).toHaveProperty("ux.thint.assessSkipped");
-    expect(catalog["track.emptyBody"][0]).toBe("Tələbələr syllabus-a başlayanda irəliləyiş burada görünəcək.");
+    expect(catalog["track.emptyBody"][0]).toBe("Tələbələr sillabusa başlayanda irəliləyiş burada görünəcək.");
     for (const s of STUDENT_STEPS) {
       expect(catalog).toHaveProperty(`ux.sstep.${s}`);
       expect(catalog).toHaveProperty(`ux.shint.${s}`);

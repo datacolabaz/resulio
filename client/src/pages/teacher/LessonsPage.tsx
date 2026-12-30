@@ -1,8 +1,12 @@
-import { AppShell, EmptyState, Loading, Panel, Pill } from "@/components/AppShell";
+import { AppShell, EmptyState, Loading, Panel } from "@/components/AppShell";
+import { confirmThen } from "@/components/ConfirmDialog";
 import { LessonFormDialog } from "@/components/lessons/LessonFormDialog";
+import { PageError } from "@/components/PageError";
+import { StatusBadge, type Tone } from "@/components/StatusBadge";
 import { Button } from "@/components/ui/button";
 import { t } from "@/i18n/messages";
 import { errorText, fmtWindow } from "@/lib/format";
+import { lessonActions, shownLessonStatus } from "@/lib/lessonStatus";
 import { trpc, type RouterOutputs } from "@/lib/trpc";
 import type { LessonStatus, MeetingProvider } from "@shared/lessonIntegration";
 import { useState } from "react";
@@ -11,10 +15,20 @@ import { Link } from "wouter";
 
 type ListedLesson = RouterOutputs["teacher"]["lessons"]["list"][number];
 
-function statusPill(status: LessonStatus) {
-  const cls = status === "CANCELLED" ? "text-destructive" : status === "LIVE" ? "text-success" : "text-foreground-secondary";
-  return <Pill className={cls}>{t(`lessons.status.${status}`)}</Pill>;
+const LESSON_TONE: Record<LessonStatus, Tone> = { SCHEDULED: "info", LIVE: "success", ENDED: "neutral", CANCELLED: "danger" };
+
+export function LessonStatusBadge({ status }: { status: LessonStatus }) {
+  return <StatusBadge tone={LESSON_TONE[status]}>{t(`lessons.status.${status}`)}</StatusBadge>;
 }
+
+type LessonRef = { title: string; startsAt: Date; endsAt: Date };
+const lessonSubject = (l: LessonRef) => ({ name: l.title, detail: fmtWindow(l.startsAt, l.endsAt) });
+
+export const confirmLessonCancel = (l: LessonRef, run: () => void) =>
+  confirmThen({ title: t("ui.lesson.cancelTitle"), subject: lessonSubject(l), body: t("ui.lesson.cancelBody"), confirmLabel: t("ui.lesson.cancelYes") }, run);
+
+export const confirmLessonDelete = (l: LessonRef, run: () => void) =>
+  confirmThen({ title: t("ui.lesson.deleteTitle"), subject: lessonSubject(l), body: t("lessons.list.deleteConfirm"), confirmLabel: t("ui.lesson.deleteYes") }, run);
 
 function meetingNote(meetingStatus: "PENDING" | "CREATED" | "FAILED" | null, lastError?: string | null) {
   if (meetingStatus === "CREATED" || meetingStatus === null) return null;
@@ -34,7 +48,10 @@ export function LessonsPage() {
   const connections = trpc.teacher.lessons.connections.status.useQuery();
   const [dialog, setDialog] = useState<"closed" | "new" | ListedLesson>("closed");
   const cancel = trpc.teacher.lessons.cancel.useMutation({
-    onSuccess: () => void utils.teacher.lessons.list.invalidate(),
+    onSuccess: () => {
+      toast.success(t("ui.lesson.cancelled"));
+      void utils.teacher.lessons.list.invalidate();
+    },
     onError: (e) => toast.error(errorText(e)),
   });
   const del = trpc.teacher.lessons.delete.useMutation({
@@ -56,36 +73,41 @@ export function LessonsPage() {
   return (
     <AppShell area="teaching">
       <div className="space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-xl font-semibold">{t("lessons.list.title")}</h1>
+        <div className="flex justify-end">
           <Button onClick={() => setDialog("new")}>{t("lessons.list.new")}</Button>
         </div>
 
         {list.isLoading ? (
           <Loading />
+        ) : list.error ? (
+          <PageError error={list.error} backHref="/teacher" backLabel={t("ui.missing.home")} onRetry={() => void list.refetch()} />
         ) : !list.data?.length ? (
           <EmptyState title={t("lessons.list.empty")} body={t("lessons.list.emptyBody")} action={<Button onClick={() => setDialog("new")}>{t("lessons.list.new")}</Button>} />
         ) : (
           <div className="grid gap-4 md:grid-cols-2">
-            {list.data.map((lesson) => (
-              <Panel key={lesson.id} title={lesson.title} action={statusPill(lesson.status)}>
+            {list.data.map((lesson) => {
+              const can = lessonActions(lesson);
+              return (
+              <Panel key={lesson.id} title={lesson.title} action={<LessonStatusBadge status={shownLessonStatus(lesson)} />}>
                 <div className="space-y-2 text-sm">
                   <p className="text-foreground-secondary">{fmtWindow(lesson.startsAt, lesson.endsAt)}</p>
-                  {meetingNote(lesson.meeting?.status ?? null, lesson.meeting?.lastError)}
+                  {can.canRetryMeeting && meetingNote(lesson.meeting?.status ?? null, lesson.meeting?.lastError)}
                   <div className="flex flex-wrap gap-2 pt-1">
-                    <Link href={`/teacher/lessons/${lesson.id}`} className="text-sm font-medium text-link underline underline-offset-4">
-                      {t("lessons.list.openDetail")}
-                    </Link>
-                    {lesson.meeting?.status === "FAILED" && (
+                    <Button asChild variant="secondary" size="sm">
+                      <Link href={`/teacher/lessons/${lesson.id}`}>{t("lessons.list.openDetail")}</Link>
+                    </Button>
+                    {can.canRetryMeeting && lesson.meeting?.status === "FAILED" && (
                       <Button variant="outline" size="sm" disabled={retry.isPending} onClick={() => retry.mutate({ lessonId: lesson.id })}>
                         {t("lessons.list.retry")}
                       </Button>
                     )}
-                    <Button variant="outline" size="sm" onClick={() => setDialog(lesson)}>
-                      {t("lessons.list.edit")}
-                    </Button>
-                    {lesson.status !== "CANCELLED" && (
-                      <Button variant="outline" size="sm" disabled={cancel.isPending} onClick={() => cancel.mutate({ lessonId: lesson.id })}>
+                    {can.canEdit && (
+                      <Button variant="outline" size="sm" onClick={() => setDialog(lesson)}>
+                        {t("lessons.list.edit")}
+                      </Button>
+                    )}
+                    {can.canCancel && (
+                      <Button variant="outline" size="sm" disabled={cancel.isPending} onClick={() => confirmLessonCancel(lesson, () => cancel.mutate({ lessonId: lesson.id }))}>
                         {t("lessons.list.cancel")}
                       </Button>
                     )}
@@ -93,14 +115,15 @@ export function LessonsPage() {
                       variant="outline"
                       size="sm"
                       disabled={del.isPending}
-                      onClick={() => confirm(t("lessons.list.deleteConfirm")) && del.mutate({ lessonId: lesson.id })}
+                      onClick={() => confirmLessonDelete(lesson, () => del.mutate({ lessonId: lesson.id }))}
                     >
                       {t("lessons.list.delete")}
                     </Button>
                   </div>
                 </div>
               </Panel>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>

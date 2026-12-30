@@ -1,3 +1,4 @@
+import { confirmThen } from "@/components/ConfirmDialog";
 import { ActivityChart, FirstSubmittersList } from "@/components/ActivityBlocks";
 import { ProgressChart, RankingTable, TopicBars } from "@/components/AnalyticsBlocks";
 import { AppShell, ChoiceChip, EmptyState, ErrorNote, Loading, Panel, Pill, StatCard } from "@/components/AppShell";
@@ -5,6 +6,7 @@ import { ResponsiveTable } from "@/components/ResponsiveTable";
 import { CompactShareLink, ShareBox, ShareFunnelSummary } from "@/components/ShareBox";
 import { StatusBadge } from "@/components/StatusBadge";
 import { GroupSyllabiPanel } from "@/components/syllabus/CrossLinks";
+import { PageError } from "@/components/PageError";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -873,7 +875,7 @@ function InviteDialog({
               size="sm"
               className="mt-2"
               disabled={regenerate.isPending}
-              onClick={() => confirm(t("groups.regenerateConfirm")) && regenerate.mutate({ groupId })}
+              onClick={() => confirmThen(t("groups.regenerateConfirm"), () => regenerate.mutate({ groupId }))}
             >
               {t("groups.regenerateCode")}
             </Button>
@@ -916,8 +918,9 @@ function JoinRequestsPanel({ groupId, pending }: { groupId: string; pending: Pen
     onError: (e) => toast.error(errorText(e)),
   });
   const run = (studentIds: number[], decision: "APPROVED" | "DECLINED") => {
-    if (decision === "DECLINED" && studentIds.length > 1 && !confirm(t("groups.declineManyConfirm", { count: studentIds.length }))) return;
-    decide.mutate({ groupId, studentIds, decision });
+    const send = () => decide.mutate({ groupId, studentIds, decision });
+    if (decision === "DECLINED" && studentIds.length > 1) confirmThen(t("groups.declineManyConfirm", { count: studentIds.length }), send);
+    else send();
   };
   const toggle = (id: number) => setSelected((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   if (!pending.length) {
@@ -998,7 +1001,7 @@ export function GroupDetailPage() {
   return (
     <AppShell area="teaching" title={g?.name}>
       {group.error ? (
-        <ErrorNote error={group.error} />
+        <PageError error={group.error} backHref="/teacher/groups" onRetry={() => void group.refetch()} />
       ) : !g ? (
         <Loading />
       ) : (
@@ -1087,7 +1090,7 @@ export function GroupDetailPage() {
                             variant="ghost"
                             className="text-destructive hover:bg-danger-surface hover:text-destructive"
                             aria-label={t("groups.removeStudent", { name: m.name ?? m.email ?? "" })}
-                            onClick={() => confirm(t("groups.removeConfirm")) && remove.mutate({ groupId: id, studentId: m.studentId })}
+                            onClick={() => confirmThen(t("groups.removeConfirm"), () => remove.mutate({ groupId: id, studentId: m.studentId }))}
                           >
                             {t("groups.remove")}
                           </Button>

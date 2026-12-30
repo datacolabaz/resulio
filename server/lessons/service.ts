@@ -9,10 +9,12 @@ import {
   lessonRecords,
   lessons,
   lessonSeries,
+  users,
   type LessonMeetingRow,
   type LessonRow,
 } from "../../drizzle/schema";
 import { occurrenceStarts, type LessonNoteInput, type LessonSeriesInput, type LessonUpdateInput } from "../../shared/lessonIntegration";
+import { cleanPersonName } from "../../shared/personName";
 import { requireDb } from "../db";
 import type { TeacherScope } from "../modules/access";
 import { AppError } from "../modules/errors";
@@ -124,7 +126,13 @@ export async function lessonDetail(scope: TeacherScope, lessonId: string) {
   const [meeting] = await db.select().from(lessonMeetings).where(eq(lessonMeetings.lessonId, lessonId)).limit(1);
   const notes = await db.select().from(lessonNotes).where(eq(lessonNotes.lessonId, lessonId)).orderBy(lessonNotes.createdAt);
   const records = await db.select().from(lessonRecords).where(eq(lessonRecords.lessonId, lessonId));
-  const attendance = await db.select().from(lessonAttendance).where(eq(lessonAttendance.lessonId, lessonId));
+  // Names come with the rows: whoever joined may have left the group since, or be the teacher.
+  const joined = await db
+    .select({ a: lessonAttendance, name: users.name, email: users.email })
+    .from(lessonAttendance)
+    .leftJoin(users, eq(users.id, lessonAttendance.userId))
+    .where(eq(lessonAttendance.lessonId, lessonId));
+  const attendance = joined.map(({ a, name, email }) => ({ ...a, name: cleanPersonName(name) || email || null, isTeacher: a.userId === scope.userId }));
   return { lesson, meeting: meeting ?? null, notes, records, attendance };
 }
 

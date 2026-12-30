@@ -10,7 +10,8 @@ export interface PenaltyView {
 
 /** The wrong-answer rule of a result and what it took off; the score shown elsewhere is already net. */
 export function ResultPenalty({ penalty }: { penalty: PenaltyView | null | undefined }) {
-  if (!penalty) return null;
+  // Nothing was taken off: a "−0" line would only raise questions.
+  if (!penalty || penalty.penaltyPoints <= 0) return null;
   return (
     <div className="flex items-start gap-3 rounded-xl border border-warning/40 bg-warning-surface p-3 text-sm text-foreground">
       <MinusCircle className="mt-0.5 h-4 w-4 shrink-0 text-warning" aria-hidden />

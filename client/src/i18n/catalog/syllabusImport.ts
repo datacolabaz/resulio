@@ -51,21 +51,21 @@ export const syllabusImport = {
 
   // Import: entry and dialog
   "simport.button": ["Fayldan / mətndən yarat (AI)", "Create from file / text (AI)", "Создать из файла / текста (AI)"],
-  "simport.title": ["Syllabus-u fayldan və ya mətndən yarat", "Create a syllabus from a file or text", "Создать силлабус из файла или текста"],
+  "simport.title": ["Sillabusu fayldan və ya mətndən yarat", "Create a syllabus from a file or text", "Создать силлабус из файла или текста"],
   "simport.intro": [
-    "Hazır syllabus-unuzu yapışdırın və ya fayl seçin. AI modulları, mövzuları, layihələri və müddətləri sənəddə necədirsə elə köçürür — heç nə tərcümə etmir, uydurmur.",
+    "Hazır sillabusunuzu yapışdırın və ya fayl seçin. AI modulları, mövzuları, layihələri və müddətləri sənəddə necədirsə elə köçürür — heç nə tərcümə etmir, uydurmur.",
     "Paste your existing syllabus or pick a file. AI copies the modules, topics, projects and durations exactly as the document has them — nothing is translated or invented.",
     "Вставьте свой силлабус или выберите файл. AI переносит модули, темы, проекты и сроки точно как в документе — ничего не переводит и не придумывает.",
   ],
   "simport.unavailable": [
-    "AI ilə idxal bu serverdə aktiv deyil. Syllabus-u əl ilə yarada bilərsiniz.",
+    "AI ilə idxal bu serverdə aktiv deyil. Sillabusu əl ilə yarada bilərsiniz.",
     "AI import is not enabled on this server. You can still build the syllabus by hand.",
     "Импорт с AI не включён на этом сервере. Силлабус можно создать вручную.",
   ],
   "simport.tab.text": ["Mətni yapışdır", "Paste text", "Вставить текст"],
   "simport.tab.file": ["Fayl yüklə", "Upload a file", "Загрузить файл"],
   "simport.textPlaceholder": [
-    "Syllabus-un mətnini bura yapışdırın: modullar, mövzular, layihələr, müddət…",
+    "Sillabusun mətnini bura yapışdırın: modullar, mövzular, layihələr, müddət…",
     "Paste the syllabus text here: modules, topics, projects, duration…",
     "Вставьте сюда текст силлабуса: модули, темы, проекты, сроки…",
   ],
@@ -92,7 +92,7 @@ export const syllabusImport = {
   "simport.starting": ["Başlayır…", "Starting…", "Запуск…"],
   "simport.openTitle": ["Tamamlanmamış idxallar", "Unfinished imports", "Незавершённые импорты"],
   "simport.openHelp": [
-    "Fayldan və ya mətndən AI ilə başladığınız, hələ syllabus-a çevrilməmiş idxallar. Alınmayanları yenidən cəhd edin və ya silin.",
+    "Fayldan və ya mətndən AI ilə başladığınız, hələ sillabusa çevrilməmiş idxallar. Alınmayanları yenidən cəhd edin və ya silin.",
     "Imports from a file or text (AI) that have not become a syllabus yet. Try failed ones again or delete them.",
     "Импорты из файла или текста (AI), из которых ещё не создан силлабус. Повторите неудачные или удалите их.",
   ],
@@ -109,7 +109,7 @@ export const syllabusImport = {
   // Import: progress and failures
   "simport.working": ["AI sənədi oxuyur və strukturu çıxarır…", "AI is reading the document and extracting its structure…", "AI читает документ и извлекает структуру…"],
   "simport.workingHint": [
-    "Böyük sənədlər hissə-hissə oxunur və bir neçə dəqiqə çəkə bilər. Səhifəni bağlasanız da iş davam edir — Syllabus səhifəsindən qayıda bilərsiniz.",
+    "Böyük sənədlər hissə-hissə oxunur və bir neçə dəqiqə çəkə bilər. Səhifəni bağlasanız da iş davam edir — Sillabus səhifəsindən qayıda bilərsiniz.",
     "Large documents are read in parts and can take a few minutes. The work continues if you leave — come back from the Syllabus page.",
     "Большие документы читаются частями и могут занять несколько минут. Работа продолжится, даже если вы уйдёте — вернитесь со страницы «Силлабус».",
   ],
@@ -122,8 +122,8 @@ export const syllabusImport = {
     "Не удалось показать результат этого импорта. Повторите попытку или разберите файл заново.",
   ],
   "simport.removeConfirm": ["Bu idxal silinsin?", "Delete this import?", "Удалить этот импорт?"],
-  "simport.alreadyCreated": ["Bu idxaldan syllabus artıq yaradılıb.", "A syllabus has already been created from this import.", "Силлабус из этого импорта уже создан."],
-  "simport.openSyllabus": ["Syllabus-u aç", "Open the syllabus", "Открыть силлабус"],
+  "simport.alreadyCreated": ["Bu idxaldan sillabus artıq yaradılıb.", "A syllabus has already been created from this import.", "Силлабус из этого импорта уже создан."],
+  "simport.openSyllabus": ["Sillabusu aç", "Open the syllabus", "Открыть силлабус"],
   "simport.failed.PDF_UNREADABLE": ["PDF oxunmadı (zədəli və ya şifrəli ola bilər).", "The PDF could not be read (it may be damaged or encrypted).", "PDF не удалось прочитать (возможно, он повреждён или зашифрован)."],
   "simport.failed.UNREADABLE": ["Fayl oxunmadı. Başqa formatda yükləyin və ya mətni yapışdırın.", "The file could not be read. Upload another format or paste the text.", "Файл не удалось прочитать. Загрузите другой формат или вставьте текст."],
   "simport.failed.NO_TEXT": ["Faylda oxunan mətn tapılmadı.", "No readable text was found in the file.", "В файле не найден читаемый текст."],
@@ -180,7 +180,7 @@ export const syllabusImport = {
 
   // Import: review
   "simport.reviewIntro": [
-    "AI sənədinizdən bu strukturu çıxardı. Adları düzəldin, artıq olanı silin, sıranı dəyişin və müddətləri yoxlayın. “Syllabus yarat” onu tələbələrə göstərmədən yaradır — sonra adi redaktorda tam dəyişə və hazır olanda dərc edə bilərsiniz.",
+    "AI sənədinizdən bu strukturu çıxardı. Adları düzəldin, artıq olanı silin, sıranı dəyişin və müddətləri yoxlayın. “Sillabus yarat” onu tələbələrə göstərmədən yaradır — sonra adi redaktorda tam dəyişə və hazır olanda dərc edə bilərsiniz.",
     "AI extracted this structure from your document. Fix names, delete what you don't need, reorder, and check the durations. “Create syllabus” creates it without showing it to students — you can then fully edit it in the usual builder and publish when ready.",
     "AI извлёк эту структуру из вашего документа. Исправьте названия, удалите лишнее, измените порядок и проверьте сроки. «Создать силлабус» создаёт его, не показывая студентам, — затем его можно полностью отредактировать в обычном редакторе и опубликовать, когда будет готов.",
   ],
@@ -211,7 +211,7 @@ export const syllabusImport = {
   "simport.noLessons": ["Bu modulda mövzu tapılmadı.", "No topics were found in this module.", "В этом модуле не найдено тем."],
   "simport.points": ["{count} alt bənd", "{count} {count|sub-point|sub-points}", "{count} {count|подпункт|подпункта|подпунктов}"],
   "simport.noBlocks": [
-    "Sənəddə bu modul üçün “Məqsədlər”, “İlkin tələblər” və ya “Qiymətləndirmə” bölməsi yoxdur — boş qalır. Syllabus yaradıldıqdan sonra özünüz əlavə edə bilərsiniz.",
+    "Sənəddə bu modul üçün “Məqsədlər”, “İlkin tələblər” və ya “Qiymətləndirmə” bölməsi yoxdur — boş qalır. Sillabus yaradıldıqdan sonra özünüz əlavə edə bilərsiniz.",
     "The document has no “Objectives”, “Prerequisites” or “Assessment” section for this module, so they stay empty. You can add them yourself after the syllabus is created.",
     "В документе нет разделов «Цели», «Требования» или «Оценивание» для этого модуля — они остаются пустыми. Их можно добавить самостоятельно после создания силлабуса.",
   ],
@@ -220,9 +220,9 @@ export const syllabusImport = {
   "simport.problem.EMPTY_MODULE_TITLE": ["Adsız modul var.", "A module has no title.", "У модуля нет названия."],
   "simport.problem.EMPTY_LESSON_TITLE": ["Adsız dərs var.", "A lesson has no title.", "У урока нет названия."],
   "simport.problem.EMPTY_PROJECT_TITLE": ["Adsız layihə var.", "A project has no title.", "У проекта нет названия."],
-  "simport.create": ["Syllabus yarat", "Create syllabus", "Создать силлабус"],
+  "simport.create": ["Sillabus yarat", "Create syllabus", "Создать силлабус"],
   "simport.creating": ["Yaradılır…", "Creating…", "Создание…"],
-  "simport.created": ["Syllabus yaradıldı. Tələbələr onu siz dərc edənə qədər görmür.", "The syllabus was created. Students won't see it until you publish.", "Силлабус создан. Студенты не увидят его, пока вы не опубликуете."],
+  "simport.created": ["Sillabus yaradıldı. Tələbələr onu siz dərc edənə qədər görmür.", "The syllabus was created. Students won't see it until you publish.", "Силлабус создан. Студенты не увидят его, пока вы не опубликуете."],
 
   "error.SYLLABUS_IMPORT_FILE_TYPE": [
     "Bu fayl növü dəstəklənmir. PDF, Word (.docx), şəkil və ya mətn faylı seçin.",

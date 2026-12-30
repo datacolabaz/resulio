@@ -166,7 +166,7 @@ export function pageBody(page: SitePage) {
     p(page.lead),
     sections,
     `</main>`,
-    `<footer><p>${escapeHtml(tx("site.definitionShort"))}</p><ul>${links}<li><a href="/privacy.html">${escapeHtml(tx("site.nav.privacy"))}</a></li></ul>${partners}<p>${escapeHtml(tx("site.footer.founder"))}</p></footer>`,
+    `<footer><p>${escapeHtml(tx("site.definitionShort"))}</p><ul>${links}<li><a href="/privacy.html">${escapeHtml(tx("site.nav.privacy"))}</a></li><li><a href="/terms.html">${escapeHtml(tx("ui.site.terms"))}</a></li></ul>${partners}<p>${escapeHtml(tx("site.footer.founder"))}</p></footer>`,
   ].join("");
 }
 

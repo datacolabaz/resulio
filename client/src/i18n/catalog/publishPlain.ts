@@ -62,11 +62,11 @@ export const publishPlain = {
   ],
   "pub.noteToggle": ["Əlavə qeyd (istəyə bağlı)", "Add a note (optional)", "Заметка (необязательно)"],
   "pub.notePlaceholder": ["Nə dəyişdi? Bu qeyd «Tarixçə» bölməsində görünür.", "What changed? The note appears in History.", "Что изменилось? Заметка видна в «Истории»."],
-  "pub.doneFirst": ["Syllabus dərc olundu", "Syllabus published", "Силлабус опубликован"],
-  "pub.doneFirstGroups": ["Syllabus dərc olundu və seçilmiş qruplara açıldı", "Syllabus published and opened to the selected groups", "Силлабус опубликован и открыт выбранным группам"],
+  "pub.doneFirst": ["Sillabus dərc olundu", "Syllabus published", "Силлабус опубликован"],
+  "pub.doneFirstGroups": ["Sillabus dərc olundu və seçilmiş qruplara açıldı", "Syllabus published and opened to the selected groups", "Силлабус опубликован и открыт выбранным группам"],
   "pub.doneSend": ["Dəyişikliklər tələbələrə göndərildi", "Changes sent to students", "Изменения отправлены студентам"],
   "pub.flagOff": [
-    "Tələbələr syllabus-u görə bilməz: funksiya bu iş sahəsi üçün aktiv deyil.",
+    "Tələbələr sillabusu görə bilməz: funksiya bu iş sahəsi üçün aktiv deyil.",
     "Students can't see syllabi: the feature is not enabled for this workspace.",
     "Студенты не видят силлабусы: функция не включена для этого рабочего пространства.",
   ],
@@ -84,7 +84,7 @@ export const publishPlain = {
     "If it's ready, publish in one step — then open it to groups in the Access tab; you can still edit the content any time.",
     "Если всё готово, опубликуйте сразу — затем откройте группам на вкладке «Доступ»; редактировать можно в любое время.",
   ],
-  "import.createdPublished": ["Syllabus yaradıldı və dərc olundu", "Syllabus created and published", "Силлабус создан и опубликован"],
+  "import.createdPublished": ["Sillabus yaradıldı və dərc olundu", "Syllabus created and published", "Силлабус создан и опубликован"],
 
   "ux.teacherSteps.next": ["Növbəti addım: {step}", "Next step: {step}", "Следующий шаг: {step}"],
   "ux.teacherSteps.show": ["Bütün addımlar", "All steps", "Все шаги"],
@@ -122,7 +122,7 @@ export const publishPlain = {
   "syllabus.tab.grading": ["Qiymətləndirmə", "Grading", "Проверка"],
   "grading.noneTitle": ["Yoxlanacaq heç nə yoxdur", "Nothing to grade", "Проверять нечего"],
   "grading.noneBody": [
-    "Bu syllabus-da test, tələbə tapşırığı və ya müəllim təsdiqi yoxdur, ona görə bu addım lazım deyil. Əlavə etsəniz, tələbələrin göndərdikləri burada görünəcək.",
+    "Bu sillabusda test, tələbə tapşırığı və ya müəllim təsdiqi yoxdur, ona görə bu addım lazım deyil. Əlavə etsəniz, tələbələrin göndərdikləri burada görünəcək.",
     "This syllabus has no tests, student tasks or teacher approvals, so this step isn't needed. If you add some, what students send in will appear here.",
     "В этом силлабусе нет тестов, заданий для студентов и одобрения преподавателем, поэтому этот шаг не нужен. Если добавите их, присланное студентами появится здесь.",
   ],
@@ -134,7 +134,7 @@ export const publishPlain = {
     "Работы появятся здесь, когда студенты отправят задание или попросят одобрить урок.",
   ],
   "grading.emptyUnpublished": [
-    "Syllabus-u tələbələrə açın. Onlar başlayıb tapşırıq və testləri göndərəndə işlər burada görünəcək.",
+    "Sillabusu tələbələrə açın. Onlar başlayıb tapşırıq və testləri göndərəndə işlər burada görünəcək.",
     "Open the syllabus to students first. Once they start and send in tasks and tests, the work appears here.",
     "Сначала откройте силлабус студентам. Когда они начнут и отправят задания и тесты, работы появятся здесь.",
   ],
@@ -153,7 +153,7 @@ export const publishPlain = {
   "grading.noTestLinked": ["Test seçilməyib", "No test chosen", "Тест не выбран"],
   "track.emptyTitle": ["Hələ izləniləcək tələbə yoxdur", "No students to track yet", "Пока некого отслеживать"],
   "track.emptyBody": [
-    "Tələbələr syllabus-a başlayanda irəliləyiş burada görünəcək.",
+    "Tələbələr sillabusa başlayanda irəliləyiş burada görünəcək.",
     "Progress will appear here once students start the syllabus.",
     "Прогресс появится здесь, когда студенты начнут силлабус.",
   ],

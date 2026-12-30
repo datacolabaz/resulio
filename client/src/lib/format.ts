@@ -42,6 +42,8 @@ export function fmtClock(ms: number): string {
 
 /** "start – end", or the "unlimited" label when neither bound is set. */
 export function fmtWindow(start: DateInput, end: DateInput): string {
+  // Same day: the date once, e.g. "21.10.2026, 15:00–16:00".
+  if (start && end && fmtDay(start) === fmtDay(end)) return `${fmtDateTime(start)}–${fmtTime(end)}`;
   return start || end ? `${fmtDateTime(start)} – ${fmtDateTime(end)}` : t("assessment.unlimitedWindow");
 }
 

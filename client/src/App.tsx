@@ -6,6 +6,7 @@ import { t } from "@/i18n/messages";
 import { canEnter, entryPath, getActiveWorkspaceId, setActiveWorkspaceId, type UiContext } from "@/lib/contexts";
 import { lazyPage } from "@/lib/lazyPage";
 import { trpc } from "@/lib/trpc";
+import { ConfirmHost } from "@/components/ConfirmDialog";
 import AdminRoutes from "@/pages/admin/Admin";
 import Home from "@/pages/Home";
 import NotFound from "@/pages/NotFound";
@@ -282,6 +283,7 @@ function LocalizedApp() {
       <ScrollReset />
       <SuspendedGate>
         <Router />
+        <ConfirmHost />
         <NotificationPermissionPrompt />
       </SuspendedGate>
     </>

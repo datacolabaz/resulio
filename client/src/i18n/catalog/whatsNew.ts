@@ -11,14 +11,14 @@ export const whatsNew = {
   "whatsNew.dismiss": ["Bağla", "Dismiss", "Скрыть"],
   "whatsNew.dismissAria": ["“{title}” kartını bağla", "Dismiss “{title}”", "Скрыть «{title}»"],
   "whatsNew.dismissAll": ["Hamısını gördüm", "Seen them all", "Всё посмотрел(а)"],
-  "whatsNew.audience.student": ["Şagirdlər üçün", "For students", "Для учеников"],
+  "whatsNew.audience.student": ["Tələbələr üçün", "For students", "Для учеников"],
   "whatsNew.audience.teacher": ["Müəllimlər üçün", "For teachers", "Для учителей"],
   "whatsNew.premium": ["Premium", "Premium", "Премиум"],
 
   "whatsNew.landing.eyebrow": ["Yeniliklər", "What's new", "Что нового"],
   "whatsNew.landing.title": ["Resulio-da yeni nə var", "New in Resulio", "Что нового в Resulio"],
   "whatsNew.landing.lead": [
-    "Şagirdlər üçün AI köməkçi və şəxsi təkrar planı, müəllimlər üçün risk radarı, təsdiqlə qoşulma və Claude ilə iş — hamısı bir platformada.",
+    "Tələbələr üçün AI köməkçi və şəxsi təkrar planı, müəllimlər üçün risk radarı, təsdiqlə qoşulma və Claude ilə iş — hamısı bir platformada.",
     "An AI study coach and a personal review plan for students; a risk radar, approval-based joining and working through Claude for teachers — all in one platform.",
     "ИИ-помощник и личный план повторения для учеников; радар рисков, вступление с одобрением и работа через Claude для учителей — всё на одной платформе.",
   ],
@@ -30,7 +30,7 @@ export const whatsNew = {
     "Загрузите материал — конспект и тест готовы сразу. Задайте вопрос и получите ответ со ссылками на страницы.",
   ],
   "whatsNew.study-coach.landing": [
-    "AI köməkçi: şagird PDF, DOCX, PPTX, mətn və ya şəkil yükləyir — material mövzulara bölünür, qısa konspekt və əsas anlayışlar hazırlanır, «Özünü yoxla» testləri səhvləri izah edir, AI müəllim isə materiala əsaslanıb səhifə istinadı ilə cavab verir.",
+    "AI köməkçi: tələbə PDF, DOCX, PPTX, mətn və ya şəkil yükləyir — material mövzulara bölünür, qısa konspekt və əsas anlayışlar hazırlanır, «Özünü yoxla» testləri səhvləri izah edir, AI müəllim isə materiala əsaslanıb səhifə istinadı ilə cavab verir.",
     "AI study coach: students upload a PDF, DOCX, PPTX, text or a photo — it is split into topics with a short summary and key concepts, self-check quizzes explain mistakes, and the AI tutor answers from the material with page references.",
     "ИИ-помощник: ученик загружает PDF, DOCX, PPTX, текст или фото — материал делится на темы с конспектом и ключевыми понятиями, тесты «Проверь себя» объясняют ошибки, а ИИ-репетитор отвечает по материалу со ссылками на страницы.",
   ],
@@ -57,7 +57,7 @@ export const whatsNew = {
     "Смотрите слабые темы, идите по ежедневному плану повторения и получайте XP.",
   ],
   "whatsNew.growth-plan.landing": [
-    "Mövzu xəritəsi: şagird hansı mövzunun prioritet olduğunu görür, imtahana qədər gündəlik təkrar planı alır, müəllim icazə verdikdə 10 suallıq məşq testləri həll edir, XP və ardıcıl günlər seriyası ilə motivasiyasını qoruyur.",
+    "Mövzu xəritəsi: tələbə hansı mövzunun prioritet olduğunu görür, imtahana qədər gündəlik təkrar planı alır, müəllim icazə verdikdə 10 suallıq məşq testləri həll edir, XP və ardıcıl günlər seriyası ilə motivasiyasını qoruyur.",
     "Topic map: students see which topics are a priority, get a daily review plan up to the exam, take 10-question practice tests when the teacher allows it, and stay motivated with XP and a day streak.",
     "Карта тем: ученик видит приоритетные темы, получает ежедневный план повторения до экзамена, решает тренировочные тесты из 10 вопросов, если учитель разрешил, и сохраняет мотивацию с XP и серией дней.",
   ],
@@ -79,17 +79,17 @@ export const whatsNew = {
 
   "whatsNew.risk-radar.title": ["İnkişaf radarı", "Growth radar", "Радар роста"],
   "whatsNew.risk-radar.body": [
-    "Riskdə olan şagirdləri səbəbi ilə gör, qrupun zəif mövzular xəritəsinə bax.",
+    "Riskdə olan tələbələri səbəbi ilə gör, qrupun zəif mövzular xəritəsinə bax.",
     "See students at risk with the reasons, and your group's weak-topic map.",
     "Ученики в зоне риска с причинами и карта слабых тем группы.",
   ],
   "whatsNew.risk-radar.landing": [
-    "İnkişaf radarı (Risk Radar): müəllim balı düşən, səhvləri təkrarlanan və ya imtahanı buraxan şagirdləri səbəbi ilə görür, qrupun zəif mövzular xəritəsinə baxır və razılıqla valideynə hesabat linki paylaşır.",
+    "İnkişaf radarı (Risk Radar): müəllim balı düşən, səhvləri təkrarlanan və ya imtahanı buraxan tələbələri səbəbi ilə görür, qrupun zəif mövzular xəritəsinə baxır və razılıqla valideynə hesabat linki paylaşır.",
     "Growth radar (Risk Radar): teachers see students whose scores drop, who repeat mistakes or miss exams — with the reasons — view the group's weak-topic map and, with consent, share a report link with parents.",
     "Радар роста (Risk Radar): учитель видит учеников, у которых падают баллы, повторяются ошибки или пропущены экзамены, — с причинами, смотрит карту слабых тем группы и с согласия делится отчётом с родителями.",
   ],
   "whatsNew.risk-radar.point1": [
-    "Risk radarı: hər şagird üçün səbəb — bal düşüşü, təkrar səhvlər, buraxılan imtahan",
+    "Risk radarı: hər tələbə üçün səbəb — bal düşüşü, təkrar səhvlər, buraxılan imtahan",
     "Risk radar with reasons: score drop, repeated mistakes, missed exams",
     "Радар рисков с причинами: падение баллов, повторные ошибки, пропуски",
   ],
@@ -104,9 +104,9 @@ export const whatsNew = {
     "Ежедневная сводка и ссылка на отчёт для родителей",
   ],
 
-  "whatsNew.coach-shares.title": ["Şagirdlərin paylaşdıqları", "Shared by students", "Присланное учениками"],
+  "whatsNew.coach-shares.title": ["Tələbələrin paylaşdıqları", "Shared by students", "Присланное учениками"],
   "whatsNew.coach-shares.body": [
-    "Şagirdlər AI köməkçidəki materiallarını və konspektlərini sizinlə paylaşır — hamısı burada.",
+    "Tələbələr AI köməkçidəki materiallarını və konspektlərini sizinlə paylaşır — hamısı burada.",
     "Students share their study-coach materials and summaries with you — find them here.",
     "Ученики делятся с вами материалами и конспектами из ИИ-помощника — они здесь.",
   ],
@@ -120,12 +120,12 @@ export const whatsNew = {
 
   "whatsNew.group-approval.title": ["Müəllim təsdiqi ilə qoşulma", "Join with teacher approval", "Вступление с одобрением учителя"],
   "whatsNew.group-approval.body": [
-    "Qrup linki ilə gələnlər siz təsdiqləyənə qədər gözləyir, tanıdığınız şagirdlər isə dərhal qoşulur.",
+    "Qrup linki ilə gələnlər siz təsdiqləyənə qədər gözləyir, tanıdığınız tələbələr isə dərhal qoşulur.",
     "People who use the group link wait for your approval; students you already know join at once.",
     "Пришедшие по ссылке группы ждут вашего одобрения, а знакомые ученики вступают сразу.",
   ],
   "whatsNew.group-approval.landing": [
-    "Təsdiqlə qoşulma: qrup kodu və ya linki ilə gələn şagird müəllimin təsdiqini gözləyir, artıq tanınan şagirdlər dərhal daxil olur, birdəfəlik link və e-poçt dəvəti ilə gələnlər isə avtomatik qəbul edilir.",
+    "Təsdiqlə qoşulma: qrup kodu və ya linki ilə gələn tələbə müəllimin təsdiqini gözləyir, artıq tanınan tələbələr dərhal daxil olur, birdəfəlik link və e-poçt dəvəti ilə gələnlər isə avtomatik qəbul edilir.",
     "Approval-based joining: a student who uses the group code or link waits for the teacher's approval, students the teacher already knows join at once, and single-use links and e-mail invites admit automatically.",
     "Вступление с одобрением: ученик, пришедший по коду или ссылке группы, ждёт одобрения учителя, знакомые ученики вступают сразу, а одноразовые ссылки и приглашения по e-mail принимаются автоматически.",
   ],
@@ -140,7 +140,7 @@ export const whatsNew = {
     "Заявки в одном месте — одобрить или отклонить в один клик",
   ],
   "whatsNew.group-approval.point3": [
-    "Tanıdığınız şagirdlər gözləmədən qoşulur",
+    "Tanıdığınız tələbələr gözləmədən qoşulur",
     "Students you already know join without waiting",
     "Знакомые ученики вступают без ожидания",
   ],
@@ -152,7 +152,7 @@ export const whatsNew = {
     "Попросите Claude создать экзамен, отправить его группе и показать результаты. Каждая отправка — с вашего подтверждения.",
   ],
   "whatsNew.claude-connector.landing": [
-    "Claude ilə inteqrasiya (premium): müəllim Claude-a sadə dillə yazır — Resulio-da imtahan qaralaması yaranır, təsdiqdən sonra qrupa və ya şagirdlərə göndərilir, nəticələr söhbətdə görünür. Qoşulma OAuth ilədir və Claude heç nəyi silə bilməz.",
+    "Claude ilə inteqrasiya (premium): müəllim Claude-a sadə dillə yazır — Resulio-da imtahan qaralaması yaranır, təsdiqdən sonra qrupa və ya tələbələrə göndərilir, nəticələr söhbətdə görünür. Qoşulma OAuth ilədir və Claude heç nəyi silə bilməz.",
     "Claude integration (premium): teachers write to Claude in plain language — a draft exam is created in Resulio, sent to groups or students after confirmation, and results appear in the chat. Connection uses OAuth and Claude cannot delete anything.",
     "Интеграция с Claude (премиум): учитель пишет Claude обычным языком — в Resulio создаётся черновик экзамена, после подтверждения он отправляется группам или ученикам, а результаты видны в чате. Подключение через OAuth, Claude ничего не может удалять.",
   ],
@@ -162,7 +162,7 @@ export const whatsNew = {
     "«Сделай тест из 10 вопросов» — черновик появится в Resulio",
   ],
   "whatsNew.claude-connector.point2": [
-    "Qruplara və şagirdlərə göndərmə yalnız sizin təsdiqinizlə",
+    "Qruplara və tələbələrə göndərmə yalnız sizin təsdiqinizlə",
     "Sending to groups and students only with your confirmation",
     "Отправка группам и ученикам только с вашего подтверждения",
   ],

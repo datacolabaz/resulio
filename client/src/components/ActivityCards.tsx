@@ -271,13 +271,15 @@ function AssessmentActivityCard({ c, now }: { c: Card; now: number }) {
 export function AssessmentActivity() {
   const q = trpc.teacher.activity.useQuery(undefined, { refetchInterval: REFRESH_MS });
   const d = q.data;
+  // Holds the space the cards will take, so the page below does not jump when they arrive.
+  if (q.isLoading) return <div role="status" aria-label={t("common.loading")} className="h-44 animate-pulse rounded-2xl border border-border bg-muted motion-reduce:animate-none" />;
   if (!d) return null;
   const now = new Date(d.serverNow).getTime() + (Date.now() - q.dataUpdatedAt);
   return (
     <div className="space-y-4">
       <section aria-labelledby="today-status">
         <h2 id="today-status" className="mb-3 font-semibold">{t("activity.today")}</h2>
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
           <StatCard label={t("activity.activeExams")} value={d.totals.activeAssessments} />
           <StatCard label={t("activity.inProgressNow")} value={d.totals.inProgressNow} />
           <StatCard label={t("activity.inactiveSessions")} value={d.totals.inactiveNow} hint={t("activity.inactiveHint")} />

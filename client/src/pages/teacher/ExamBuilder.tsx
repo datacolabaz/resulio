@@ -1,3 +1,4 @@
+import { confirmThen } from "@/components/ConfirmDialog";
 import { AiSourcePicker } from "@/components/AiSourcePicker";
 import { AppShell, ChoiceChip, ErrorNote, Loading, Panel, Pill } from "@/components/AppShell";
 import { GroupStudentPicker, useGroupStudentTargets } from "@/components/GroupStudentPicker";
@@ -7,6 +8,7 @@ import { bankLabel, SectionPicker, sectionsOf, subjectsOf, TopicSelect, useTopic
 import { QuestionRenderer } from "@/components/QuestionRenderer";
 import { ShareBox, ShareFunnelSummary } from "@/components/ShareBox";
 import { StatusBadge, toneSurface } from "@/components/StatusBadge";
+import { PageError } from "@/components/PageError";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogBody, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -186,7 +188,7 @@ export function EditAssessmentPage() {
   return (
     <AppShell area="teaching" title={a ? t("builder.editTitle", { title: a.title }) : t("builder.edit")}>
       {detail.error ? (
-        <ErrorNote error={detail.error} />
+        <PageError error={detail.error} backHref="/teacher/assessments" onRetry={() => void detail.refetch()} />
       ) : !a ? (
         <Loading />
       ) : (
@@ -201,7 +203,7 @@ export function EditAssessmentPage() {
           {returnTo && a.status !== "PUBLISHED" && <div className="rounded-xl bg-muted p-3 text-sm">{t("builder.syllabusPublishHint")}</div>}
           {a.status === "CLOSED" && <div className="rounded-xl bg-muted p-3 text-sm">{t("builder.closedNote")}</div>}
           {a.currentVersionId && a.status !== "CLOSED" && (
-            <div className="rounded-xl border border-warning/40 bg-warning-surface p-3 text-sm text-foreground">{t("builder.editingPublished")}</div>
+            <div className="rounded-xl border border-warning/40 bg-warning-surface p-3 text-sm text-foreground">{t(a.liveStatus === "COMPLETED" ? "ui.exam.ended" : "builder.editingPublished")}</div>
           )}
           {step === "basics" && <BasicsStep a={a} onNext={next} />}
           {step === "questions" && <QuestionsStep a={a} onNext={next} initialAiTopic={search.get("topic")} />}
@@ -315,7 +317,7 @@ function QuestionsStep({ a, onNext, initialAiTopic }: { a: Detail; onNext: () =>
                     <button type="button" onClick={() => setEditing(q.id)} className={iconButton} aria-label={t("builder.editN", { n: i + 1 })}><Pencil className="h-4 w-4" aria-hidden /></button>
                     <button
                       type="button"
-                      onClick={() => confirm(t("builder.removeConfirm")) && remove.mutate({ id: a.id, questionId: q.id })}
+                      onClick={() => confirmThen(t("builder.removeConfirm"), () => remove.mutate({ id: a.id, questionId: q.id }))}
                       className="rounded p-1.5 hover:bg-danger-surface hover:text-destructive"
                       aria-label={t("builder.removeN", { n: i + 1 })}
                     >

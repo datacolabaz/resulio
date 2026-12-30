@@ -1,7 +1,6 @@
 import { useAuth } from "@/_core/hooks/useAuth";
-import { LanguageSwitch, ThemeToggle } from "@/components/AppShell";
-import { BrandMark } from "@/components/BrandMark";
 import { EmailSignIn } from "@/components/EmailSignIn";
+import { SiteHeader } from "@/components/SiteHeader";
 import { AnalyticsPreview } from "@/components/landing/AnalyticsPreview";
 import { BrowserFrame } from "@/components/landing/BrowserFrame";
 import { DemoNote } from "@/components/landing/DemoNote";
@@ -76,7 +75,9 @@ export default function Home() {
   const loginReason = loginParams.get("reason") || "unknown";
   const demoAvailable = trpc.auth.demoAvailable.useQuery();
   const demo = trpc.auth.demoLogin.useMutation();
-  const [, nav] = useLocation();
+  const [location, nav] = useLocation();
+  // The "Daxil ol" button, or a page that asked for a session first: lead with signing in.
+  const signingIn = location === "/login" || loginParams.has("returnTo");
   const utils = trpc.useUtils();
   const [startingFree, setStartingFree] = useState(false);
 
@@ -89,29 +90,16 @@ export default function Home() {
   if (!loading && user && !demo.isPending) return <Redirect to={entryPath(user, returnTo)} />;
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-background text-foreground">
-      <div className="absolute inset-x-0 top-0 h-1 bg-brand" aria-hidden />
-      <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-6 sm:px-6">
-        <div className="flex items-center gap-3">
-          <BrandMark size={44} className="rounded-xl" />
-          <div>
-            <div className="text-xl font-semibold tracking-tight">Resulio</div>
-            <div className="text-xs text-link">{t("brand.tagline")}</div>
-          </div>
-        </div>
-        <div className="flex items-center gap-2">
-          <LanguageSwitch />
-          <ThemeToggle />
-        </div>
-      </header>
+    <div className="relative min-h-screen overflow-x-clip bg-background text-foreground">
+      <SiteHeader />
 
       <main className="mx-auto max-w-6xl space-y-24 px-4 pb-24 pt-6 sm:px-6 sm:pt-10">
         {/* Hero */}
         <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
           <div className="order-1 min-w-0">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-link">{t("landing.hero.eyebrow")}</p>
-            <h1 className="mt-3 break-words text-3xl font-semibold leading-tight sm:text-5xl">{t("landing.hero.headline")}</h1>
-            <p className="mt-5 max-w-xl text-lg text-foreground-secondary">{t("landing.hero.body")}</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-link">{t(signingIn ? "ui.site.login" : "landing.hero.eyebrow")}</p>
+            <h1 className="mt-3 break-words text-3xl font-semibold leading-tight sm:text-5xl">{t(signingIn ? "ui.site.loginTitle" : "landing.hero.headline")}</h1>
+            <p className="mt-5 max-w-xl text-lg text-foreground-secondary">{t(signingIn ? "ui.site.loginBody" : "landing.hero.body")}</p>
             {cancelled && <p role="status" className="mt-4 text-sm text-warning">{t("landing.cancelled")}</p>}
             {loginFailed && (
               <p role="alert" className="mt-4 text-sm text-destructive">
@@ -131,15 +119,17 @@ export default function Home() {
                   }}
                 >
                   {startingFree && <span className="h-4 w-4 animate-spin rounded-full border-2 border-primary-foreground/40 border-t-primary-foreground motion-reduce:animate-none" aria-hidden />}
-                  {t("landing.hero.ctaPrimary")}
+                  {t(signingIn ? "common.signInGoogle" : "landing.hero.ctaPrimary")}
                 </Button>
-                <Button asChild size="lg" variant="outline" className={ctaActive}>
-                  <a href="#dashboard-preview" onClick={(e) => scrollToId(e, "dashboard-preview")}>
-                    {t("landing.hero.ctaSecondary")}
-                  </a>
-                </Button>
+                {!signingIn && (
+                  <Button asChild size="lg" variant="outline" className={ctaActive}>
+                    <a href="#dashboard-preview" onClick={(e) => scrollToId(e, "dashboard-preview")}>
+                      {t("landing.hero.ctaSecondary")}
+                    </a>
+                  </Button>
+                )}
               </div>
-              <EmailSignIn className="max-w-sm" googleReturnTo={returnTo} />
+              <EmailSignIn key={signingIn ? "login" : "home"} className="max-w-sm" googleReturnTo={returnTo} defaultOpen={signingIn} />
             </div>
             {demoAvailable.data && (
               <div className="mt-4 flex flex-wrap gap-3">

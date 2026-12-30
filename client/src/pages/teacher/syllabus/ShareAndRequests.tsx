@@ -1,3 +1,4 @@
+import { confirmThen } from "@/components/ConfirmDialog";
 import { EmptyState, ErrorNote, Loading, Panel, Pill } from "@/components/AppShell";
 import { ShareBox } from "@/components/ShareBox";
 import { JoinRequestStatusBadge } from "@/components/syllabus/JoinRequestStatus";
@@ -90,7 +91,7 @@ export function ShareLinkPanel({ tree }: { tree: Tree }) {
                 </a>
               </Button>
             )}
-            <Button size="sm" variant="outline" disabled={busy} onClick={() => confirm(t("sylShare.link.regenerateConfirm")) && regenerate.mutate({ id: s.id })}>
+            <Button size="sm" variant="outline" disabled={busy} onClick={() => confirmThen(t("sylShare.link.regenerateConfirm"), () => regenerate.mutate({ id: s.id }))}>
               <RefreshCw className="mr-1 h-3.5 w-3.5" aria-hidden />
               {t("sylShare.link.regenerate")}
             </Button>

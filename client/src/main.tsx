@@ -1,6 +1,7 @@
 import { API_BASE } from "@/const";
 import { getActiveWorkspaceId } from "@/lib/contexts";
 import { reloadForStaleChunk } from "@/lib/lazyPage";
+import { shouldRetryQuery } from "@/lib/queryRetry";
 import { trpc } from "@/lib/trpc";
 import { SITE_PAGES } from "@/seo/pages";
 import { UNAUTHED_ERR_MSG, WORKSPACE_HEADER } from '@shared/const';
@@ -12,7 +13,7 @@ import App from "./App";
 import "./index.css";
 
 const queryClient = new QueryClient({
-  defaultOptions: { queries: { refetchOnWindowFocus: false } },
+  defaultOptions: { queries: { refetchOnWindowFocus: false, retry: shouldRetryQuery } },
 });
 
 const PUBLIC_PATHS = [
