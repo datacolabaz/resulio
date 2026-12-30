@@ -600,13 +600,16 @@ export async function taskSubmissionStats(scope: TeacherScope, taskId: string) {
 
 function overviewOf(rows: ResultRow[], items: ItemRow[]) {
   const s = summarizeScores(bestPerStudentAndExam(rows).map((x) => x.r.percentage));
+  const topics = topicStats(items);
   return {
     averageScore: s.average,
     medianScore: s.median,
     highestScore: s.highest,
     lowestScore: s.lowest,
     resultCount: rows.length,
-    weakTopics: topicStats(items).filter((t) => t.classification === "WEAK").slice(0, 5),
+    /** False when no answer carries a topic yet, so "no weak topics" would be a guess. */
+    topicsJudged: topics.length > 0,
+    weakTopics: topics.filter((t) => t.classification === "WEAK").slice(0, 5),
   };
 }
 
@@ -661,6 +664,7 @@ export async function teacherDashboard(scope: TeacherScope) {
     recentResults: recent,
     weakStudents: lowAverages(rows).slice(0, 6),
     weakTopics: overview.weakTopics,
+    topicsJudged: overview.topicsJudged,
     averageScore: overview.averageScore,
     resultCount: overview.resultCount,
   };

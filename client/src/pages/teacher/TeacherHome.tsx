@@ -114,7 +114,7 @@ export default function TeacherHome() {
             </Panel>
             <Panel title={t("home.weakTopics")}>
               {d.weakTopics.length === 0 ? (
-                <p className="text-sm text-muted-foreground">{t(d.resultCount ? "analytics.noWeakTopics" : "home.notEnoughData")}</p>
+                <p className="text-sm text-muted-foreground">{t(d.topicsJudged ? "analytics.noWeakTopics" : "home.notEnoughData")}</p>
               ) : (
                 <ul className="space-y-2 text-sm">
                   {d.weakTopics.map((tp) => (

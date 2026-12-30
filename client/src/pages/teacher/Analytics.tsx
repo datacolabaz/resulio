@@ -47,7 +47,7 @@ function OverviewTab() {
         <StatCard label={t("common.median")} value={`${o.data.medianScore}%`} />
         <StatCard label={t("assessment.stat.highLow")} value={`${o.data.highestScore}% / ${o.data.lowestScore}%`} />
       </div>
-      <Panel title={t("home.weakTopics")}><TopicBars rows={o.data.weakTopics} empty={t(o.data.resultCount ? "analytics.noWeakTopics" : "home.notEnoughData")} /></Panel>
+      <Panel title={t("home.weakTopics")}><TopicBars rows={o.data.weakTopics} empty={t(o.data.topicsJudged ? "analytics.noWeakTopics" : "home.notEnoughData")} /></Panel>
     </div>
   );
 }
